@@ -31,7 +31,7 @@ Claude Code reads this file at the start of every session. These rules apply to 
 - Unconfirmed details are placeholders in `src/data/site.ts`, written in square brackets, e.g. `[PHONE]`, `[EMAIL]`, `[COMPANY NUMBER]`, `[CONTACT HOURS]`, `[X working days]`.
 - Render placeholders visibly (yellow highlight `.placeholder`) so they are easy to spot in preview.
 - A placeholder must NEVER produce a broken link (no `tel:[PHONE]`). If a value is still a placeholder, render it as text, not a link.
-- Until the legal entity is confirmed, use "Homage Inclusive Services" (without "Limited") in visible copy; legal name and company number come from `site.ts`.
+- Use the trading name "Homage Inclusive Services" in visible copy. The legal name, company number, place of registration and registered office come from `site.ts` and appear only in the legal details (see "Business details").
 
 ## Content and compliance rules (non-negotiable)
 - Audience: adults aged **18 and over**. Use "18+" consistently in copy, FAQs and meta descriptions.
@@ -39,7 +39,7 @@ Claude Code reads this file at the start of every session. These rules apply to 
 - Do NOT advertise: personal care, domiciliary care, nursing or clinical treatment.
 - Do NOT claim CQC registration or ratings.
 - Do NOT invent: testimonials, business partners, commissioner endorsements, prices, company registration details, statistics, awards.
-- Do NOT publish private addresses. Public location is "Wickford, Essex" only.
+- Do NOT publish private addresses. Public location is "Wickford, Essex" only. The only exception is the registered office, which appears in the legal details only (see "Business details").
 - The **daytime learning programme**, practical work activities (sorting, counting, labelling, packing, assembling) and employer/community partnerships are **in development**: always labelled as such. No venue, timetable or start date.
 - Preparation for work: never promise jobs, qualifications, placements or paid work.
 - Honorie Anang (Founder and Managing Director): background as a registered nurse and service lead – exact wording to be confirmed. Never imply HIS provides nursing.
@@ -51,6 +51,10 @@ Claude Code reads this file at the start of every session. These rules apply to 
 
 ## Business details (confirmed)
 - Trading name: Homage Inclusive Services (HIS)
+- Legal name: Homage Inclusive Services Limited
+- Company number: 17426825, registered in England and Wales
+- Registered office: 44 Waverley Crescent, Wickford, SS11 7LW
+- Where legal details appear: the legal name, company number, place of registration and registered office are shown ONLY in the footer legal line and the Contact page "Business details" (labelled "Registered office"). The privacy policy uses the legal name and company number (no address). Everywhere else use "Homage Inclusive Services" and "Based in Wickford, Essex". Never put the registered office in headings, maps, structured data or contact cards.
 - Domain: homageinclusiveservices.co.uk
 - Based in Wickford, Essex; serving Wickford, Basildon, Billericay and nearby areas
 - Supports adults 18+ with learning disabilities, autistic adults and adults with other support needs, with a focus on young adults moving from school or college into adult life
@@ -90,7 +94,7 @@ Header: icon-only logo (`brand/his-icon.png`) + text wordmark "Homage Inclusive 
 7. Meet our founder – Honorie Anang + values chips
 8. Common questions (FAQ) – accessible accordion
 9. CTA band
-10. Footer – links, contact, legal line (registered name, company number, England & Wales), privacy/cookies/accessibility links, photo disclaimer
+10. Footer – links, contact, legal line (registered name, company number, England & Wales, registered office), privacy/cookies/accessibility links, photo disclaimer
 
 ## Accessibility (WCAG 2.2 AA)
 Semantic HTML, one H1 per page, skip link, visible focus styles, keyboard-operable menu and accordions, `aria-expanded` on toggles, labelled form fields with clear error messages, alt text on meaningful images (empty alt on decorative), touch targets ≥ 44px, 4.5:1 text contrast, works at 320px wide and 200% zoom.

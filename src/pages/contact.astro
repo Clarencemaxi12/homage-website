@@ -82,6 +82,10 @@ const socialLinks = site.social.filter((account) => !isPlaceholder(account.url) 
               <dd>{site.registeredIn}</dd>
             </div>
             <div>
+              <dt>Registered office</dt>
+              <dd><SiteValue value={site.registeredOffice} /></dd>
+            </div>
+            <div>
               <dt>Website</dt>
               <dd><SiteValue value={site.domain} /></dd>
             </div>

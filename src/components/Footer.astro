@@ -47,7 +47,7 @@ const year = new Date().getFullYear();
   <div class="container site-footer__legal">
     <p>
       © {year} <SiteValue value={site.legalName} /> · Registered in {site.registeredIn} · Company no.{' '}
-      <SiteValue value={site.companyNumber} />
+      <SiteValue value={site.companyNumber} /> · Registered office: <SiteValue value={site.registeredOffice} />
     </p>
     <p>{site.photoDisclaimer}</p>
   </div>

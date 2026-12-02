@@ -11,16 +11,22 @@
  */
 
 export const site = {
-  /** Trading name – use this in visible copy (no "Limited" until confirmed). */
+  /** Trading name – use this in all visible copy except the legal details. */
   name: 'Homage Inclusive Services',
   shortName: 'HIS',
   /** Wordmark shown in the header: two lines. */
   wordmark: { line1: 'Homage Inclusive', line2: 'Services' },
 
-  /** Legal details – shown in the footer legal line only. */
-  legalName: '[REGISTERED COMPANY NAME]',
-  companyNumber: '[COMPANY NUMBER]',
+  /**
+   * Legal details (confirmed). Shown ONLY in the footer legal line and the
+   * Contact page "Business details"; the privacy policy uses legalName and
+   * companyNumber. The registered office is NOT our public location – never use
+   * it in headings, maps, structured data or contact cards.
+   */
+  legalName: 'Homage Inclusive Services Limited',
+  companyNumber: '17426825',
   registeredIn: 'England and Wales',
+  registeredOffice: '44 Waverley Crescent, Wickford, SS11 7LW',
 
   /** Contact details */
   phone: '[PHONE]',
