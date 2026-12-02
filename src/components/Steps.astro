@@ -1,0 +1,134 @@
+---
+/** "What happens after you get in touch" – full-width green band with 4 steps. */
+import TextWithPlaceholders from './TextWithPlaceholders.astro';
+import { site } from '../data/site';
+
+interface Props {
+  heading?: string;
+}
+
+const { heading = 'What happens after you get in touch' } = Astro.props;
+
+const steps = [
+  {
+    title: 'You contact us',
+    text: 'Call, email or send a short enquiry form. You can do this yourself or someone can help you.',
+  },
+  {
+    title: 'We get back to you',
+    text: `We reply within ${site.responseTime} to arrange a time to talk.`,
+  },
+  {
+    title: 'We talk about you',
+    text: 'What you enjoy, what you’d like to try and what support would work for you.',
+  },
+  {
+    title: 'We plan it together',
+    text: 'If we’re a good fit, we agree a plan of support that you’re happy with.',
+  },
+];
+---
+
+<section class="section section--green steps on-dark" aria-labelledby="steps-heading">
+  <div class="container">
+    <h2 id="steps-heading">{heading}</h2>
+    <p class="steps__intro">No pressure and no commitment – just a conversation.</p>
+    <ol role="list" class="steps__list">
+      {
+        steps.map((step, index) => (
+          <li class="step">
+            <span class="step__number" aria-hidden="true">{index + 1}</span>
+            <div>
+              <h3 class="step__title">
+                <span class="visually-hidden">Step {index + 1}: </span>
+                {step.title}
+              </h3>
+              <p class="step__text">
+                <TextWithPlaceholders text={step.text} />
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps__intro {
+    color: var(--on-dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .steps__list {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .step {
+    display: flex;
+    gap: 0.875rem;
+  }
+
+  .step__number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--turquoise);
+    color: #01331f;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+
+  .step__title {
+    margin: 0 0 0.25rem;
+    font-size: 1.0625rem;
+  }
+
+  .step__text {
+    margin: 0;
+    color: #e3f2ef;
+    font-size: var(--text-sm);
+  }
+
+  @media (min-width: 48em) {
+    .steps__intro {
+      margin-bottom: 2.5rem;
+    }
+
+    .steps__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem 1.5rem;
+    }
+
+    .step {
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+
+    .step__number {
+      flex-basis: auto;
+      width: 48px;
+      height: 48px;
+      font-size: 1.25rem;
+    }
+
+    .step__title {
+      font-size: 1.1875rem;
+    }
+
+    .step__text {
+      font-size: 1rem;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .steps__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

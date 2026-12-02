@@ -58,6 +58,9 @@ export const site = {
 
   values: ['Dignity', 'Choice', 'Inclusion', 'Respect', 'Your strengths'],
 
+  /** How support is paid for – not yet confirmed. Do not invent prices or funding routes. */
+  fundingInfo: '[HOW SUPPORT IS PAID FOR – to be confirmed]',
+
   photoDisclaimer: 'Photos are illustrative and do not show people who use our services.',
 } as const;
 
@@ -84,6 +87,17 @@ export function phoneHref(phone: string = site.phone): string | null {
   let digits = phone.replace(/[^\d+]/g, '');
   if (digits.startsWith('0')) digits = '+44' + digits.slice(1);
   return `tel:${digits}`;
+}
+
+/**
+ * Splits text into plain parts and [PLACEHOLDER] parts, so components can
+ * highlight placeholders inside longer copy (e.g. FAQ answers).
+ */
+export function splitPlaceholders(text: string): { text: string; placeholder: boolean }[] {
+  return text
+    .split(/(\[[^\]]*\])/)
+    .filter((part) => part !== '')
+    .map((part) => ({ text: part, placeholder: /^\[[^\]]*\]$/.test(part) }));
 }
 
 /** A `mailto:` link for the email address, or `null` if it is still a placeholder. */

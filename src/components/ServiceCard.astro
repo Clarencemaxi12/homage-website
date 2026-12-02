@@ -1,0 +1,183 @@
+---
+/**
+ * One service. Services marked 'in-development' get a dashed border, an
+ * "In development" badge and no photo.
+ * On phones the photo is hidden and a shorter summary is shown.
+ */
+import ImagePlaceholder from './ImagePlaceholder.astro';
+import type { Service } from '../data/services';
+
+interface Props {
+  service: Service;
+  /** 'horizontal' puts the photo beside the text on wide screens. */
+  layout?: 'vertical' | 'horizontal';
+  class?: string;
+}
+
+const { service, layout = 'vertical', class: className } = Astro.props;
+const inDevelopment = service.status === 'in-development';
+const headingId = `service-${service.id}`;
+---
+
+<article
+  class:list={['service-card', `service-card--${layout}`, { 'service-card--dev': inDevelopment }, className]}
+  aria-labelledby={headingId}
+>
+  {!inDevelopment && <ImagePlaceholder class="service-card__image" label={service.photo} />}
+  <div class="service-card__body">
+    {inDevelopment && <p class="badge">In development</p>}
+    <h3 id={headingId}>{service.title}</h3>
+    <p class="service-card__summary service-card__summary--full">{service.summary}</p>
+    <p class="service-card__summary service-card__summary--short">{service.shortSummary}</p>
+    {service.note && <p class="service-card__note">{service.note}</p>}
+    {
+      inDevelopment ? (
+        <a href="/enquiries/" class="arrow-link">
+          Register your interest<span class="visually-hidden"> in the {service.title.toLowerCase()}</span>{' '}
+          <span aria-hidden="true">→</span>
+        </a>
+      ) : (
+        <a href={`/services/#${service.id}`} class="arrow-link">
+          Find out more<span class="visually-hidden"> about {service.title.toLowerCase()}</span>{' '}
+          <span aria-hidden="true">→</span>
+        </a>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--grey-50);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .service-card > :global(.service-card__image) {
+    display: none;
+  }
+
+  .service-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    padding: 1rem 1.25rem 1.25rem;
+    flex: 1;
+  }
+
+  .service-card h3 {
+    margin: 0;
+    font-size: 1.0625rem;
+  }
+
+  .service-card__summary {
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+
+  .service-card__summary--full {
+    display: none;
+  }
+
+  .service-card__note {
+    margin: 0;
+    padding: 0.375rem 0.625rem;
+    border-left: 3px solid var(--gold);
+    background: var(--white);
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+
+  .service-card .arrow-link {
+    font-size: var(--text-sm);
+    margin-top: auto;
+    padding-top: 0.25rem;
+  }
+
+  .service-card--dev {
+    background: #f7f9f8;
+    border: 2px dashed #9fcfc6;
+  }
+
+  .badge {
+    margin: 0 0 0.25rem;
+    padding: 0.2rem 0.75rem;
+    background: var(--placeholder-bg);
+    color: var(--placeholder-text);
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 48em) {
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+    }
+
+    .service-card--dev {
+      background: #f7f9f8;
+      border: 2px dashed #9fcfc6;
+    }
+
+    .service-card > :global(.service-card__image) {
+      display: flex;
+      height: 180px;
+      border: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .service-card__body {
+      gap: 0.5rem;
+      padding: 1.5rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.3125rem;
+    }
+
+    .service-card__summary--full {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .service-card__summary--short {
+      display: none;
+    }
+
+    .service-card .arrow-link {
+      font-size: 1rem;
+    }
+
+    .service-card--dev .service-card__body {
+      padding: 1.75rem;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .service-card--horizontal {
+      flex-direction: row;
+      gap: 1.25rem;
+      padding: 1.75rem;
+    }
+
+    .service-card--horizontal > :global(.service-card__image) {
+      flex: 0 0 140px;
+      height: 140px;
+      padding: 0.5rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.8125rem;
+    }
+
+    .service-card--horizontal .service-card__body {
+      padding: 0;
+    }
+  }
+</style>

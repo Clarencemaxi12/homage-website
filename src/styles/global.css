@@ -154,6 +154,57 @@ ol[role='list'] {
   border: 0 !important;
 }
 
+/* ----- Sections ----- */
+
+.section {
+  padding-block: var(--section-space);
+}
+
+.section--alt {
+  background: var(--grey-50);
+}
+
+.section--mint {
+  background: var(--mint-50);
+}
+
+.section--green {
+  background: var(--green-700);
+  color: var(--white);
+}
+
+.section--green h2,
+.section--green h3 {
+  color: var(--white);
+}
+
+/* Small uppercase label above a heading */
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--link);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 48em) {
+  .eyebrow {
+    font-size: 0.9375rem;
+  }
+}
+
+/* Intro paragraph under a section heading */
+.lede {
+  color: var(--text-muted);
+  max-width: 40rem;
+}
+
+/* Bold text link with an arrow, e.g. "Find out more →" */
+.arrow-link {
+  font-weight: 700;
+}
+
 /* ----- Skip link ----- */
 
 .skip-link {

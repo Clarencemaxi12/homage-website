@@ -1,0 +1,126 @@
+---
+/**
+ * FAQ accordion using native <details>/<summary>: keyboard operable and
+ * announces expanded/collapsed state without any JavaScript.
+ */
+import TextWithPlaceholders from './TextWithPlaceholders.astro';
+import type { Faq } from '../data/faqs';
+
+interface Props {
+  faqs: Faq[];
+  heading?: string;
+  id?: string;
+}
+
+const { faqs, heading = 'Common questions', id = 'common-questions' } = Astro.props;
+---
+
+<section class="section section--alt faq" id={id} aria-labelledby={`${id}-heading`}>
+  <div class="container faq__inner">
+    <h2 id={`${id}-heading`}>{heading}</h2>
+    <div class="faq__list">
+      {
+        faqs.map((faq) => (
+          <details class="faq__item">
+            <summary>
+              <span>{faq.question}</span>
+              <svg class="faq__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <path class="faq__icon-v" d="M12 5v14" />
+                <path d="M5 12h14" />
+              </svg>
+            </summary>
+            <div class="faq__answer">
+              {faq.answer.map((paragraph) => (
+                <p>
+                  <TextWithPlaceholders text={paragraph} />
+                </p>
+              ))}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    scroll-margin-top: 1rem;
+  }
+
+  .faq__inner {
+    max-width: 55rem;
+  }
+
+  .faq h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .faq__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .faq__item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 44px;
+    padding: 1rem 1.25rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--green-700);
+    cursor: pointer;
+    list-style: none;
+    border-radius: var(--radius-sm);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover {
+    background: var(--mint-50);
+  }
+
+  .faq__icon {
+    flex-shrink: 0;
+    color: var(--link);
+  }
+
+  details[open] .faq__icon-v {
+    display: none;
+  }
+
+  details[open] summary {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .faq__answer {
+    padding: 0 1.25rem 1.25rem;
+  }
+
+  .faq__answer p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (min-width: 48em) {
+    summary {
+      padding: 1.25rem 1.5rem;
+    }
+
+    .faq__answer {
+      padding: 0 1.5rem 1.5rem;
+    }
+  }
+</style>

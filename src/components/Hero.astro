@@ -1,0 +1,133 @@
+---
+import Button from './Button.astro';
+import ImagePlaceholder from './ImagePlaceholder.astro';
+import { primaryCta } from '../data/navigation';
+import { site } from '../data/site';
+---
+
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <p class="eyebrow">Community support for adults 18+ · {site.location}</p>
+      <h1 id="hero-heading">Practical support for adult life, work and community.</h1>
+      <p class="hero__intro">
+        What would you like to do? We support adults with learning disabilities, autistic adults and adults with other
+        support needs to build confidence, learn practical skills and take part in their community – at their own pace.
+      </p>
+      <p class="hero__focus">We have a particular focus on young adults moving on from school or college.</p>
+      <div class="hero__actions">
+        <Button href={primaryCta.href} size="large">{primaryCta.label}</Button>
+        <Button href="/services/" variant="secondary" size="large">Explore our services</Button>
+      </div>
+    </div>
+
+    <div class="hero__media">
+      <ImagePlaceholder class="hero__image" label="two adults chatting and laughing in a local café, one choosing from the menu" />
+      <p class="hero__card">
+        <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
+        </svg>
+        <span>Support built around you – your interests, your goals, your pace</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--mint-50);
+    padding-block: clamp(2rem, 6vw, 5rem);
+  }
+
+  .hero__inner {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .hero h1 {
+    margin-bottom: 1.25rem;
+  }
+
+  .hero__intro {
+    font-size: 1.0625rem;
+  }
+
+  .hero__focus {
+    color: var(--text-muted);
+    margin-bottom: 1.75rem;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .hero__media {
+    position: relative;
+  }
+
+  .hero__media :global(.hero__image) {
+    height: 240px;
+    border-radius: 120px 16px 120px 16px;
+  }
+
+  .hero__card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: -1.5rem 1rem 0;
+    position: relative;
+    padding: 1rem 1.25rem;
+    background: var(--white);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .hero__card svg {
+    flex-shrink: 0;
+    color: var(--turquoise);
+  }
+
+  @media (min-width: 30em) {
+    .hero__actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+  }
+
+  @media (min-width: 48em) {
+    .hero__intro {
+      font-size: 1.3125rem;
+    }
+
+    .hero__media :global(.hero__image) {
+      height: 360px;
+      border-radius: 200px 24px 200px 24px;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .hero__inner {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+    }
+
+    .hero__media :global(.hero__image) {
+      height: 460px;
+    }
+
+    .hero__card {
+      position: absolute;
+      left: -1.5rem;
+      bottom: 2rem;
+      max-width: 280px;
+      margin: 0;
+    }
+  }
+</style>

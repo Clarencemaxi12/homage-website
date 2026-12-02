@@ -1,0 +1,66 @@
+---
+/** Call-to-action band: invite people to get in touch. */
+import Button from './Button.astro';
+import SiteValue from './SiteValue.astro';
+import { site, phoneHref, emailHref } from '../data/site';
+import { primaryCta } from '../data/navigation';
+
+interface Props {
+  heading?: string;
+}
+
+const { heading = 'We can talk about what support would work for you.' } = Astro.props;
+---
+
+<section class="section cta-band" aria-labelledby="cta-heading">
+  <div class="container">
+    <div class="cta-band__panel">
+      <div class="cta-band__text">
+        <h2 id="cta-heading">{heading}</h2>
+        <p>
+          Call <SiteValue value={site.phone} href={phoneHref()} />, email <SiteValue value={site.email} href={emailHref()} /> or
+          send us a short message.
+        </p>
+      </div>
+      <Button href={primaryCta.href} size="large" class="cta-band__button">{primaryCta.label}</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.75rem 1.25rem;
+    background: var(--mint-50);
+    border-radius: 24px;
+    text-align: center;
+  }
+
+  .cta-band__text p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  @media (min-width: 48em) {
+    .cta-band__panel {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 3.5rem;
+      border-radius: 32px;
+      text-align: left;
+    }
+
+    .cta-band__text {
+      flex: 1 1 28rem;
+    }
+
+    .cta-band h2 {
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.125rem);
+    }
+  }
+</style>

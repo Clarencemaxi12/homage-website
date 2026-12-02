@@ -1,0 +1,15 @@
+---
+/**
+ * Renders a piece of copy, highlighting any [PLACEHOLDER] inside it.
+ * <TextWithPlaceholders text="We reply within [X working days]." />
+ */
+import { splitPlaceholders } from '../data/site';
+
+interface Props {
+  text: string;
+}
+
+const parts = splitPlaceholders(Astro.props.text);
+---
+
+{parts.map((part) => (part.placeholder ? <span class="placeholder">{part.text}</span> : part.text))}

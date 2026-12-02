@@ -1,0 +1,22 @@
+---
+/**
+ * Pill-shaped link button.
+ * <Button href="/enquiries/">Talk to us about support</Button>
+ * <Button href="/services/" variant="secondary" size="large">Explore our services</Button>
+ */
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary';
+  size?: 'normal' | 'large';
+  class?: string;
+}
+
+const { href, variant = 'primary', size = 'normal', class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['button', `button--${variant}`, { 'button--large': size === 'large' }, className]}
+>
+  <slot />
+</a>

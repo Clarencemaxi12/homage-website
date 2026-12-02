@@ -87,7 +87,8 @@ const tel = phoneHref();
   const nav = document.getElementById('site-nav');
 
   if (toggle && nav) {
-    const desktop = window.matchMedia('(min-width: 80em)');
+    // Keep in step with the DESKTOP_NAV breakpoint in the styles below.
+    const desktop = window.matchMedia('(min-width: 68em)');
 
     const setOpen = (open: boolean) => {
       toggle.setAttribute('aria-expanded', String(open));
@@ -167,6 +168,7 @@ const tel = phoneHref();
 
   .brand {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     gap: 0.5rem;
     text-decoration: none;
@@ -184,6 +186,7 @@ const tel = phoneHref();
     flex-direction: column;
     line-height: 1.15;
     font-family: var(--font-heading);
+    white-space: nowrap;
   }
 
   .brand__line1 {
@@ -316,7 +319,20 @@ const tel = phoneHref();
     }
   }
 
-  @media (min-width: 80em) {
+  /*
+   * DESKTOP_NAV = 68em (1088px): full navigation from here upwards; menu button below.
+   * Measured: the logo, six links and button need about 1060px of viewport, so 68em
+   * leaves a safety margin. Keep this value in step with the matchMedia query in
+   * the <script> above (and with the second 68em query further down).
+   * Between 68em and 80em the header uses slightly tighter sizing so everything
+   * fits on one line.
+   */
+  @media (min-width: 68em) {
+    .site-header__inner {
+      flex-wrap: nowrap;
+      gap: 1rem;
+    }
+
     .site-header__actions {
       display: none;
     }
@@ -330,7 +346,8 @@ const tel = phoneHref();
 
     .site-nav__list {
       display: flex;
-      gap: 0.25rem clamp(1rem, 1.6vw, 1.75rem);
+      flex-wrap: nowrap;
+      gap: 0.75rem;
     }
 
     .site-nav__list a {
@@ -338,8 +355,63 @@ const tel = phoneHref();
       padding: 0.25rem 0;
       border: none;
       border-bottom: 3px solid transparent;
+      font-size: 0.9375rem;
+      white-space: nowrap;
+    }
+
+    .brand__icon {
+      width: 48px;
+      height: 48px;
+    }
+
+    .brand__line1 {
+      font-size: 1.125rem;
+    }
+
+    .brand__line2 {
+      font-size: 0.75rem;
+    }
+
+    .site-header__cta {
+      font-size: 0.9375rem;
+      padding-inline: 1rem;
+      white-space: nowrap;
+    }
+  }
+
+  @media (min-width: 80em) {
+    .site-header__inner {
+      gap: 1.5rem;
+    }
+
+    .site-nav__list {
+      gap: clamp(1rem, 1.6vw, 1.75rem);
+    }
+
+    .site-nav__list a {
       font-size: 1rem;
     }
+
+    .brand__icon {
+      width: 60px;
+      height: 60px;
+    }
+
+    .brand__line1 {
+      font-size: 1.375rem;
+    }
+
+    .brand__line2 {
+      font-size: 0.9375rem;
+    }
+
+    .site-header__cta {
+      font-size: 1rem;
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 68em) {
 
     .site-nav__list a:hover {
       background: none;

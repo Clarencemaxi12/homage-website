@@ -1,50 +1,25 @@
 ---
-/**
- * TEMPORARY homepage (Stage 1) – just the hero heading and buttons, so the
- * header, footer and fonts can be checked. Full homepage comes in a later stage.
- */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { primaryCta } from '../data/navigation';
+import Hero from '../components/Hero.astro';
+import AudienceRoutes from '../components/AudienceRoutes.astro';
+import ServicesOverview from '../components/ServicesOverview.astro';
+import Steps from '../components/Steps.astro';
+import Founder from '../components/Founder.astro';
+import FAQ from '../components/FAQ.astro';
+import CTABand from '../components/CTABand.astro';
+import { homepageFaqs } from '../data/faqs';
 ---
 
 <BaseLayout
   isHome
-  title="Homage Inclusive Services | Community support for adults 18+ in Wickford, Essex"
-  description="Community and social support, including one-to-one PA support, for adults aged 18+ in Wickford, Basildon, Billericay and nearby. We do not provide personal care."
+  title="Community support for adults 18+ in Wickford, Essex | Homage Inclusive Services"
+  description="Community and social support, including one-to-one PA support, for adults aged 18+ in Wickford, Essex, Basildon and Billericay. We do not provide personal care."
 >
-  <section class="hero">
-    <div class="container">
-      <h1>Practical support for adult life, work and community.</h1>
-      <div class="hero__actions">
-        <a href={primaryCta.href} class="button button--primary button--large">{primaryCta.label}</a>
-        <a href="/services/" class="button button--secondary button--large">Explore our services</a>
-      </div>
-    </div>
-  </section>
+  <Hero />
+  <AudienceRoutes />
+  <ServicesOverview />
+  <Steps />
+  <Founder />
+  <FAQ faqs={homepageFaqs} />
+  <CTABand />
 </BaseLayout>
-
-<style>
-  .hero {
-    background: var(--mint-50);
-    padding-block: clamp(2rem, 7vw, 5rem);
-  }
-
-  .hero h1 {
-    max-width: 18ch;
-    margin-bottom: 1.5rem;
-  }
-
-  .hero__actions {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  @media (min-width: 30em) {
-    .hero__actions {
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-  }
-</style>

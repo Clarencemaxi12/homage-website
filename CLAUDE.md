@@ -14,12 +14,13 @@ Claude Code reads this file at the start of every session. These rules apply to 
 - Hosted on Netlify (free plan). Enquiry forms use **Netlify Forms** (`data-netlify="true"`, honeypot field, hidden `form-name` input). No API keys, secrets or credentials in the code, ever.
 - Netlify free plan: 300 credits/month, each production deploy costs 15 credits. Don't suggest frequent deploys; preview locally with `npm run dev`.
 - Keep dependencies to the minimum. Ask before adding any npm package.
+- On Windows, never edit files via PowerShell Get-Content/Set-Content; use the Edit tool.
 
 ## Project structure (keep it like this)
 - `src/data/site.ts` – the ONLY place for business details: company name, legal name, company number, phone, email, contact hours, area, domain, social links. Every page/component reads from here.
 - `src/components/` – Header, Footer, Button, ServiceCard, Steps, FAQ, CTA band, etc.
 - `src/layouts/BaseLayout.astro` – `<head>` (title, meta description, canonical, Open Graph), skip link, header, footer.
-- `src/pages/` – index, about, services, enquiries, work-with-us, contact, privacy, 404.
+- `src/pages/` – index, about, services, enquiries, work-with-us, contact, privacy (includes a Cookies section at `/privacy/#cookies`), accessibility (accessibility statement), 404.
 - `src/styles/global.css` – design tokens as CSS custom properties + base styles.
 - `public/` – favicon, images, robots.txt.
 - `design-reference/` – approved homepage concept (desktop + mobile). Reference only; not part of the build.
