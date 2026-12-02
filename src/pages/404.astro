@@ -1,0 +1,70 @@
+---
+/**
+ * Page not found. Netlify serves dist/404.html automatically for any address
+ * that doesn't exist. noindex keeps it out of search results; @astrojs/sitemap
+ * leaves 404 pages out of the sitemap.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import { primaryCta } from '../data/navigation';
+---
+
+<BaseLayout
+  title="Page not found"
+  description="Sorry, we can't find the page you were looking for on the Homage Inclusive Services website."
+  noindex
+>
+  <section class="section not-found" aria-labelledby="page-title">
+    <div class="container not-found__inner">
+      <p class="eyebrow">Page not found</p>
+      <h1 id="page-title">Sorry, we can’t find that page</h1>
+      <p>
+        The page may have moved, or the web address may have a mistake in it. If you typed the address, please check it
+        is right.
+      </p>
+
+      <h2 class="not-found__heading">You could try one of these pages</h2>
+      <ul role="list" class="not-found__links">
+        <li><a href="/">Home page</a></li>
+        <li><a href="/services/">Our services</a></li>
+        <li><a href="/contact/">Contact us</a></li>
+      </ul>
+
+      <p>Or, if you would like to talk to someone about support:</p>
+      <Button href={primaryCta.href} size="large">{primaryCta.label}</Button>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    background: var(--mint-50);
+  }
+
+  .not-found__inner {
+    max-width: 46rem;
+  }
+
+  .not-found h1 {
+    margin-bottom: 1rem;
+  }
+
+  .not-found__heading {
+    margin-top: 2rem;
+    font-size: 1.3125rem;
+  }
+
+  .not-found__links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0 0 2rem;
+  }
+
+  .not-found__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+  }
+</style>

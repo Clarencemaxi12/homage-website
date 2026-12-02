@@ -18,9 +18,6 @@ interface Props {
 const { service, alt = false, reverse = false } = Astro.props;
 const inDevelopment = service.status === 'in-development';
 const headingId = `${service.id}-heading`;
-const photoLabel = inDevelopment
-  ? 'adults taking part in a group learning activity (illustrative only)'
-  : service.photo;
 ---
 
 <section
@@ -30,7 +27,7 @@ const photoLabel = inDevelopment
 >
   <div class="container">
     <div class:list={['service-section__inner', { 'service-section__inner--reverse': reverse, 'in-development': inDevelopment }]}>
-      <ImagePlaceholder class="service-section__photo" label={photoLabel} />
+      <ImagePlaceholder photo={service.photo} class="service-section__photo" sizes="(min-width: 64em) 45vw, 100vw" />
 
       <div class="service-section__content">
         {inDevelopment && <p class="badge">In development</p>}

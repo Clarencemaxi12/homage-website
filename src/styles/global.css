@@ -269,7 +269,19 @@ ol[role='list'] {
 
 /* Bold text link with an arrow, e.g. "Find out more →" */
 .arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  min-height: 44px; /* touch target */
   font-weight: 700;
+}
+
+/* A link that sits on its own line (not inside a sentence): 44px touch target */
+.standalone-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
 }
 
 /* ----- Skip link ----- */

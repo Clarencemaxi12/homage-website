@@ -21,7 +21,7 @@ const { founder } = site;
 
 <section class:list={['section', 'founder', className]} aria-labelledby="founder-heading">
   <div class="container founder__inner">
-    <ImagePlaceholder class="founder__photo" label={`professional photo of ${founder.name} (to be supplied)`} />
+    <ImagePlaceholder photo="founder" class="founder__photo" sizes="(min-width: 48em) 340px, 100vw" />
     <div class="founder__text">
       <p class="eyebrow">Meet our founder</p>
       <h2 id="founder-heading">{founder.name}, {founder.role}</h2>

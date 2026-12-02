@@ -1,23 +1,80 @@
 ---
 /**
- * Labelled stand-in for a photo that hasn't been chosen yet.
- * Replace with a licensed stock photo (adults 18+, Unsplash/Pexels) in a later stage.
- * Shape and size come from the `class` passed in by the parent component.
+ * A photo slot. Looks the slot up in src/data/photos.ts:
+ * - If a file is set: an optimised, responsive image from src/assets/photos/
+ *   (Astro's built-in <Image>: resized and converted to WebP at build time).
+ * - Otherwise: a labelled "Photo to be added" box.
+ *
+ * Shape and size come from the `class` passed in by the parent component;
+ * the image fills that box and is cropped to fit (object-fit: cover).
+ *
+ * Usage: <ImagePlaceholder photo="home-hero" class="hero__image" />
+ * (The prop is called `photo` because `slot` is reserved in Astro.)
  */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { photos, type PhotoSlotId } from '../data/photos';
+
 interface Props {
-  /** What the final photo should show, e.g. "adults chatting in a local café". */
-  label: string;
+  photo: PhotoSlotId;
   class?: string;
+  /** How wide the image is shown, for the browser to pick the right size. */
+  sizes?: string;
+  /** Load straight away (for a photo at the top of the page, e.g. the hero). Default: lazy. */
+  eager?: boolean;
 }
 
-const { label, class: className } = Astro.props;
+const { photo: slotId, class: className, sizes = '(min-width: 64em) 640px, 100vw', eager = false } = Astro.props;
+const slot = photos[slotId];
+
+// Every image in src/assets/photos/, keyed by file name.
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.{jpg,jpeg,png,webp,avif}', {
+  eager: true,
+});
+const byName = Object.fromEntries(
+  Object.entries(files).map(([path, mod]) => [path.split('/').pop()!, mod.default]),
+);
+
+let image: ImageMetadata | undefined;
+if (slot.file) {
+  image = byName[slot.file];
+  if (!image) {
+    throw new Error(`Photo slot "${slotId}": file "${slot.file}" not found in src/assets/photos/.`);
+  }
+  if (!slot.alt.trim()) {
+    throw new Error(`Photo slot "${slotId}": add alt text in src/data/photos.ts.`);
+  }
+}
 ---
 
-<div class:list={['image-placeholder', className]} role="img" aria-label={`Photo to be added: ${label}`}>
-  <span><strong>Photo to be added:</strong> {label}</span>
-</div>
+{
+  image ? (
+    <Image
+      src={image}
+      alt={slot.alt}
+      widths={[480, 800, 1200]}
+      sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      class:list={['photo-slot', className]}
+    />
+  ) : (
+    <div class:list={['image-placeholder', className]} role="img" aria-label={`Photo to be added: ${slot.shows}`}>
+      <span>
+        <strong>Photo to be added:</strong> {slot.shows}
+      </span>
+    </div>
+  )
+}
 
 <style>
+  /* Global: <Image> is a separate component, so scoped styles wouldn't reach it. */
+  :global(.photo-slot) {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+  }
+
   .image-placeholder {
     display: flex;
     align-items: center;

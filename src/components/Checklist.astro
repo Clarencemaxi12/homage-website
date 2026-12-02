@@ -70,8 +70,18 @@ const { items, variant = 'do', class: className } = Astro.props;
     border: 1px solid var(--border);
   }
 
-  a,
   span {
     padding-top: 0.125rem;
+  }
+
+  /* Linked items: 44px touch target, icon centred beside the link */
+  li:has(> a) {
+    align-items: center;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 </style>

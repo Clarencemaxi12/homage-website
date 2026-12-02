@@ -6,6 +6,8 @@
  * `id` is the section anchor on the Services page, e.g. /services/#community
  */
 
+import type { PhotoSlotId } from './photos';
+
 export interface Service {
   id: string;
   title: string;
@@ -13,8 +15,8 @@ export interface Service {
   summary: string;
   /** Short card summary (homepage, phones). */
   shortSummary: string;
-  /** Description of the licensed stock photo to add later. */
-  photo: string;
+  /** Photo slot in src/data/photos.ts (file, alt text and description live there). */
+  photo: PhotoSlotId;
   /** Extra note on the homepage card, e.g. for parts that are in development. */
   note?: string;
   status: 'current' | 'in-development';
@@ -45,7 +47,7 @@ export const services: Service[] = [
     title: 'Community and social support',
     summary: 'Visit libraries, cafés and shops, join activities you choose and build friendships.',
     shortSummary: 'Libraries, cafés, shopping and activities you choose.',
-    photo: 'adults at a library or community group',
+    photo: 'service-community',
     status: 'current',
     intro:
       'Getting out into your local area, doing things you enjoy and spending time with other people. We support you to take part in community life in the way you choose.',
@@ -64,7 +66,7 @@ export const services: Service[] = [
     title: 'One-to-one PA support',
     summary: 'Individual support based on your interests, goals and preferred routine. We do not provide personal care.',
     shortSummary: 'Built around your interests, goals and routine.',
-    photo: 'adult and support worker planning an outing',
+    photo: 'service-pa-support',
     status: 'current',
     intro:
       'Support from a personal assistant (PA), one to one. It is based on your interests, your goals and your routine – so it looks different for each person.',
@@ -82,7 +84,7 @@ export const services: Service[] = [
     title: 'Independent living skills',
     summary: 'Plan journeys, use public transport, shop, manage everyday spending and build routines.',
     shortSummary: 'Journeys, transport, shopping and everyday spending.',
-    photo: 'adult checking a bus timetable',
+    photo: 'service-independent-living',
     status: 'current',
     intro:
       'Practical skills for everyday life, learned and practised at your own pace, so you can do more of the things you want to do for yourself.',
@@ -101,7 +103,7 @@ export const services: Service[] = [
     title: 'Preparation for work and volunteering',
     summary: 'Discover your strengths, practise timekeeping and teamwork, and build confidence with practical tasks.',
     shortSummary: 'Strengths, timekeeping, teamwork and practical tasks.',
-    photo: 'adults sorting and packing items',
+    photo: 'service-work-preparation',
     note: 'Planned work activities and partnerships with local employers are in development.',
     status: 'current',
     intro:
@@ -129,7 +131,7 @@ export const services: Service[] = [
     summary:
       'A planned programme combining practical learning, social activities and preparation for work. The venue, timetable and start date are not confirmed yet.',
     shortSummary: 'Venue, timetable and start date not yet confirmed.',
-    photo: '',
+    photo: 'service-daytime-programme',
     status: 'in-development',
     intro:
       'We are developing a daytime programme combining practical learning, social activities and preparation for work.',

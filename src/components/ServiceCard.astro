@@ -23,7 +23,11 @@ const headingId = `service-${service.id}`;
   class:list={['service-card', `service-card--${layout}`, { 'service-card--dev': inDevelopment }, className]}
   aria-labelledby={headingId}
 >
-  {!inDevelopment && <ImagePlaceholder class="service-card__image" label={service.photo} />}
+  {
+    !inDevelopment && (
+      <ImagePlaceholder photo={service.photo} class="service-card__image" sizes="(min-width: 48em) 400px, 100vw" />
+    )
+  }
   <div class="service-card__body">
     {inDevelopment && <p class="badge">In development</p>}
     <h3 id={headingId}>{service.title}</h3>
@@ -162,9 +166,13 @@ const headingId = `service-${service.id}`;
     .service-card--horizontal > :global(.service-card__image) {
       flex: 0 0 140px;
       height: 140px;
-      padding: 0.5rem;
       border: none;
       border-radius: var(--radius-sm);
+    }
+
+    /* Placeholder box only: smaller label text in the small square */
+    .service-card--horizontal > :global(.image-placeholder.service-card__image) {
+      padding: 0.5rem;
       font-size: 0.8125rem;
     }
 

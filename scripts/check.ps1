@@ -245,7 +245,7 @@ try {
 
   # --- Source files -------------------------------------------------------
   Write-Step 'Source files'
-  $sourceFiles = @(Get-ChildItem (Join-Path $root 'src') -Recurse -File)
+  $sourceFiles = @(Get-ChildItem (Join-Path $root 'src') -Recurse -File | Where-Object { $_.Extension -notin '.jpg','.jpeg','.png','.webp','.avif','.gif','.ico' })
   foreach ($name in 'CLAUDE.md', 'astro.config.mjs', 'package.json', 'tsconfig.json') {
     $p = Join-Path $root $name
     if (Test-Path $p) { $sourceFiles += Get-Item $p }
