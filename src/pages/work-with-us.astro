@@ -7,7 +7,8 @@
  * One enquiry form serves both audiences: it defaults to "Working for Homage
  * Inclusive Services", and the partnerships button links to #partnership-enquiry,
  * which jumps to the same form and (with JavaScript) selects
- * "Employer or community partnership".
+ * "Employer or community partnership" and focuses the enquiry type select.
+ * "#careers-enquiry" works the same way for "Working for Homage Inclusive Services".
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
@@ -85,7 +86,10 @@ const partnershipIdeas = ['Workplace visits', 'Work tasters', 'Volunteering oppo
       </div>
 
       <div id="work-form" class="form-card">
-        <h3 class="form-card__heading">Register your interest or get in touch</h3>
+        <h3 class="form-card__heading">Get in touch with us</h3>
+        <p class="form-card__intro">
+          Choose the enquiry type that fits – for example, working for us or a partnership.
+        </p>
         <EnquiryForm
           defaultType="Working for Homage Inclusive Services"
           presets={{
@@ -211,7 +215,12 @@ const partnershipIdeas = ['Workplace visits', 'Work tasters', 'Volunteering oppo
   }
 
   .form-card__heading {
-    margin-bottom: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-card__intro {
+    margin: 0 0 1.25rem;
+    color: var(--text-muted);
   }
 
   .partnerships {

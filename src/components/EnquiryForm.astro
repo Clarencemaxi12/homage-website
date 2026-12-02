@@ -30,8 +30,9 @@ interface Props {
    * Links that jump to the form AND choose an enquiry type, e.g.
    * { 'partnership-enquiry': 'Employer or community partnership' }.
    * Each key becomes an anchor at the top of the form, so a link to
-   * "#partnership-enquiry" always scrolls to the form (no JavaScript needed);
-   * with JavaScript it also selects that type. There is still only ONE Netlify
+   * "#partnership-enquiry" scrolls to the form even without JavaScript; with
+   * JavaScript it also selects that type and moves keyboard focus to the
+   * "enquiry type" select. There is still only ONE Netlify
    * form ("enquiry"), so every submission goes to the same place.
    */
   presets?: Record<string, EnquiryType>;
@@ -152,23 +153,51 @@ const MAX_MESSAGE = 1000;
     const max = Number(message.dataset.max) || 1000;
     const typeSelect = form.querySelector<HTMLSelectElement>('#enquiry-type')!;
 
-    // Preset links: "#partnership-enquiry" etc. choose an enquiry type.
+    // Preset links: "#partnership-enquiry" etc. scroll to the form, choose an
+    // enquiry type and move keyboard focus to the "enquiry type" select.
     const presets: Record<string, string> = JSON.parse(form.dataset.presets || '{}');
-    const applyPreset = (anchor: string) => {
-      const type = presets[anchor];
-      if (type) {
-        typeSelect.value = type;
-        typeSelect.dispatchEvent(new Event('change'));
-      }
+    // Scroll to the card around the form (so its heading shows), if there is one.
+    const scrollTarget = form.closest<HTMLElement>('.form-card') ?? form;
+
+    // Space to leave above the form: the header's height if it stays on screen
+    // (sticky/fixed), plus a small gap.
+    const headerOffset = () => {
+      const header = document.querySelector<HTMLElement>('.site-header');
+      if (!header) return 16;
+      const pinned = ['sticky', 'fixed'].includes(getComputedStyle(header).position);
+      return (pinned ? header.offsetHeight : 0) + 16;
     };
-    applyPreset(location.hash.slice(1));
-    window.addEventListener('hashchange', () => applyPreset(location.hash.slice(1)));
-    // hashchange doesn't fire if the same link is clicked twice, so also listen for clicks.
+
+    const goToPreset = (anchor: string) => {
+      const type = presets[anchor];
+      if (!type) return false;
+      typeSelect.value = type;
+      typeSelect.dispatchEvent(new Event('change'));
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const top = scrollTarget.getBoundingClientRect().top + window.scrollY - headerOffset();
+      window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
+      typeSelect.focus({ preventScroll: true });
+      return true;
+    };
+
+    // Arriving from another page with the anchor in the URL.
+    if (presets[location.hash.slice(1)]) {
+      window.addEventListener('load', () => goToPreset(location.hash.slice(1)));
+    }
+
+    // Links on this page: handle the jump ourselves (works even when the same
+    // link is clicked twice), and keep the anchor in the address bar.
     for (const anchor of Object.keys(presets)) {
       document.querySelectorAll<HTMLAnchorElement>(`a[href$="#${anchor}"]`).forEach((link) => {
-        link.addEventListener('click', () => applyPreset(anchor));
+        if (link.pathname !== location.pathname) return;
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          if (location.hash !== `#${anchor}`) history.pushState(null, '', `#${anchor}`);
+          goToPreset(anchor);
+        });
       });
     }
+    window.addEventListener('hashchange', () => goToPreset(location.hash.slice(1)));
 
     const looksLikeEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
     const looksLikePhone = (v: string) => /^[\d\s()+-]+$/.test(v) && v.replace(/\D/g, '').length >= 10;
@@ -323,10 +352,16 @@ const MAX_MESSAGE = 1000;
     border-left-color: var(--green-700);
   }
 
-  /* Invisible jump targets at the top of the form (no extra gap in the layout) */
+  /* Invisible jump targets at the top of the form (no extra gap in the layout).
+     They need a real size: some browsers won't scroll to an empty, zero-size element.
+     JavaScript normally handles the jump; these are the no-JavaScript fallback. */
   .form-anchor {
     position: absolute;
     top: 0;
+    left: 0;
+    display: block;
+    width: 1px;
+    height: 1px;
     scroll-margin-top: 2rem;
   }
 
