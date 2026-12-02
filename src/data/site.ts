@@ -8,6 +8,17 @@
  * Placeholders are shown with a yellow highlight in the site and are never
  * turned into links. To confirm a value, replace the placeholder with the
  * real text, e.g. phone: '01268 000000'.
+ *
+ * LAUNCH CHECKLIST (before connecting the real domain / going live):
+ *  1. Replace every [PLACEHOLDER] in this file and in src/pages/privacy.astro,
+ *     and add the photos (src/data/photos.ts + src/assets/photos/CREDITS.md).
+ *  2. Run scripts/check.ps1 and scripts/launch-check.ps1 – both must pass.
+ *  3. Test the enquiry form on a Netlify deploy (a real submission arrives).
+ *  4. In Netlify, set SITE_INDEXABLE=true for the Production context ONLY.
+ *     Until then every page is noindex and robots.txt blocks everything.
+ *     See "Indexing switch" in CLAUDE.md.
+ *  5. After the next production deploy, check /robots.txt shows the sitemap
+ *     and a page's source has no "noindex, nofollow" tag.
  */
 
 export const site = {

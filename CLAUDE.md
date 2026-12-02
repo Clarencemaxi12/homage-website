@@ -100,4 +100,15 @@ Header: icon-only logo (`brand/his-icon.png`) + text wordmark "Homage Inclusive 
 Semantic HTML, one H1 per page, skip link, visible focus styles, keyboard-operable menu and accordions, `aria-expanded` on toggles, labelled form fields with clear error messages, alt text on meaningful images (empty alt on decorative), touch targets ≥ 44px, 4.5:1 text contrast, works at 320px wide and 200% zoom.
 
 ## SEO and technical
-Unique `<title>` and meta description per page, canonical URLs on https://homageinclusiveservices.co.uk, Open Graph tags, `@astrojs/sitemap`, robots.txt, custom 404, favicon from `brand/his-icon.png`. Add `X-Robots-Tag: noindex` for Netlify preview/branch deploys until launch sign-off. No third-party trackers or cookies unless agreed (then add a consent banner).
+Unique `<title>` and meta description per page, canonical URLs on https://homageinclusiveservices.co.uk, Open Graph tags, `@astrojs/sitemap`, robots.txt, custom 404, favicon from `brand/his-icon.png`. No third-party trackers or cookies unless agreed (then add a consent banner).
+
+## Indexing switch
+- Search engines may index the site ONLY when the environment variable `SITE_INDEXABLE` is exactly `true` at build time. Unset, or any other value, means NOT indexable – this is the default.
+- Not indexable: every page gets `<meta name="robots" content="noindex, nofollow">`, `robots.txt` is `User-agent: *` / `Disallow: /`, and `dist/_headers` adds `X-Robots-Tag: noindex, nofollow` to every response.
+- Indexable: normal `robots.txt` with the sitemap link; no site-wide noindex (pages such as 404 and the enquiry thank-you page stay noindex individually).
+- Where it lives: `astro.config.mjs` (env schema + `_headers` step), `src/data/indexing.ts`, `src/layouts/BaseLayout.astro`, `src/pages/robots.txt.ts`. There is no `public/robots.txt`.
+- On Netlify, set `SITE_INDEXABLE=true` in the UI (Site configuration → Environment variables) for the **Production** context ONLY, and only after launch sign-off and a passing `scripts/launch-check.ps1`. Never set it for Deploy Previews or branch deploys, so they stay noindex. Never put it in `netlify.toml`.
+
+## Netlify
+- `netlify.toml`: build `npm run build`, publish `dist`, `NODE_VERSION` = local Node major version, basic security headers (nosniff, Referrer-Policy, X-Frame-Options DENY, Permissions-Policy).
+- Follow-up: add a Content-Security-Policy (not yet added – needs testing so it doesn't break Netlify Forms or inline scripts).

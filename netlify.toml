@@ -1,0 +1,21 @@
+# Netlify configuration – see CLAUDE.md.
+# Search-engine indexing is controlled by the SITE_INDEXABLE environment
+# variable (set in the Netlify UI, not here) – see "Indexing switch" in CLAUDE.md.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Matches the local Node major version (node -v -> v26).
+  NODE_VERSION = "26"
+
+# Basic security headers for every page.
+# Follow-up: add a Content-Security-Policy once it has been tested.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
