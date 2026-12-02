@@ -11,6 +11,9 @@ dist/
 # Netlify local folder
 .netlify/
 
+# Claude Code personal settings (local permissions)
+.claude/settings.local.json
+
 # OS / editor clutter
 .DS_Store
 Thumbs.db
