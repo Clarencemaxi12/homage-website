@@ -1,0 +1,256 @@
+---
+/**
+ * Work with us – careers and (in development) partnerships.
+ * Do NOT add vacancies, pay, hours, benefits or training details unless they
+ * are confirmed. No partner names or logos until partnerships are in place.
+ *
+ * One enquiry form serves both audiences: it defaults to "Working for Homage
+ * Inclusive Services", and the partnerships button links to #partnership-enquiry,
+ * which jumps to the same form and (with JavaScript) selects
+ * "Employer or community partnership".
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Checklist from '../components/Checklist.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import CTABand from '../components/CTABand.astro';
+import { site } from '../data/site';
+
+const qualities = [
+  { text: 'Dignity – you treat every person as an adult, with care and respect for their privacy' },
+  { text: 'Choice – you listen, and support people to make their own decisions' },
+  { text: 'Inclusion – you want everyone to be able to take part in their local community' },
+  { text: 'Respect – you respect people’s views and the way they like to live' },
+  { text: 'Strengths – you notice what people are good at and help them build on it' },
+];
+
+const partnershipIdeas = ['Workplace visits', 'Work tasters', 'Volunteering opportunities'];
+---
+
+<BaseLayout
+  title="Work with us | Wickford, Essex"
+  description="Interested in working for Homage Inclusive Services, or a local employer or community organisation near Wickford, Essex? Find out how you could work with us."
+>
+  <PageIntro title="Work with us" eyebrow="Careers and partnerships">
+    <p>There are two ways to work with us.</p>
+    <ul role="list" class="intro-routes">
+      <li>
+        <a href="#careers">
+          <strong>Join our team</strong>
+          <span>Support adults aged 18+ to build confidence, skills and independence.</span>
+        </a>
+      </li>
+      <li>
+        <a href="#partnerships">
+          <strong>Local employers and community organisations</strong>
+          <span>Help us develop opportunities for the adults we support.</span>
+        </a>
+      </li>
+    </ul>
+  </PageIntro>
+
+  <!-- Careers -->
+  <section id="careers" class="section careers" aria-labelledby="careers-heading">
+    <div class="container">
+      <h2 id="careers-heading">Working for {site.name}</h2>
+
+      <div class="careers__grid">
+        <div>
+          <h3>The work</h3>
+          <p>
+            We provide community and social support, including one-to-one personal assistant (PA) support, for adults
+            aged 18+ in {site.areaSummary}.
+          </p>
+          <p>
+            That can mean supporting someone to take part in local activities, plan and practise journeys, build
+            everyday skills, or get ready for work and volunteering – always based on what the person wants to do.
+          </p>
+          <p class="scope-note">Our support does not include personal care.</p>
+        </div>
+
+        <div>
+          <h3>The kind of people we look for</h3>
+          <p>Our values are at the heart of how we work. We look for people who share them:</p>
+          <Checklist items={qualities} variant="do" />
+        </div>
+      </div>
+
+      <div class="vacancies">
+        <h3>Vacancies</h3>
+        <p><strong>There are no advertised vacancies at the moment.</strong></p>
+        <p>
+          If you would like to work with us in the future, you are welcome to register your interest using the form
+          below. Tell us a little about yourself and the kind of work you are interested in.
+        </p>
+      </div>
+
+      <div id="work-form" class="form-card">
+        <h3 class="form-card__heading">Register your interest or get in touch</h3>
+        <EnquiryForm
+          defaultType="Working for Homage Inclusive Services"
+          presets={{
+            'careers-enquiry': 'Working for Homage Inclusive Services',
+            'partnership-enquiry': 'Employer or community partnership',
+          }}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Partnerships (in development) -->
+  <section id="partnerships" class="section section--alt" aria-labelledby="partnerships-heading">
+    <div class="container">
+      <div class="partnerships in-development">
+        <p class="badge">In development</p>
+        <h2 id="partnerships-heading">Local employers and community organisations</h2>
+        <p>
+          We would like to hear from local employers and community organisations who are interested in creating
+          opportunities for the adults we support, such as:
+        </p>
+        <ul class="partnerships__list">
+          {partnershipIdeas.map((idea) => <li>{idea}</li>)}
+        </ul>
+        <p class="partnerships__status">
+          These partnerships are in development. No partnerships are in place yet.
+        </p>
+        <p>
+          If you would like to talk about how your organisation could get involved, please get in touch using the enquiry
+          form and choose “Employer or community partnership”.
+        </p>
+        <a href="#partnership-enquiry" class="button button--primary">Get in touch about a partnership</a>
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  .intro-routes {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .intro-routes a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 1.25rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--turquoise);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .intro-routes li:nth-child(2) a {
+    border-left-color: var(--gold);
+  }
+
+  .intro-routes a:hover {
+    border-color: var(--green-700);
+  }
+
+  .intro-routes strong {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--green-700);
+  }
+
+  .intro-routes span {
+    font-size: 1rem;
+  }
+
+  .careers,
+  #partnerships {
+    scroll-margin-top: 1rem;
+  }
+
+  .careers__grid {
+    display: grid;
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+
+  .careers h3 {
+    margin-bottom: 0.75rem;
+  }
+
+  .scope-note {
+    padding: 0.75rem 1rem;
+    background: var(--mint-50);
+    border-left: 5px solid var(--green-700);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--green-700);
+    font-weight: 700;
+  }
+
+  .vacancies {
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--gold);
+    border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  }
+
+  .vacancies p:last-child {
+    margin-bottom: 0;
+  }
+
+  .form-card {
+    max-width: 48rem;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    scroll-margin-top: 1rem;
+  }
+
+  .form-card__heading {
+    margin-bottom: 1.25rem;
+  }
+
+  .partnerships {
+    padding: 1.5rem;
+  }
+
+  .partnerships .badge {
+    margin-bottom: 0.75rem;
+  }
+
+  .partnerships__list {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+    font-weight: 600;
+  }
+
+  .partnerships__list li::marker {
+    color: var(--green-700);
+  }
+
+  .partnerships__status {
+    font-weight: 700;
+  }
+
+  @media (min-width: 48em) {
+    .intro-routes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-card,
+    .partnerships {
+      padding: 2.5rem;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .careers__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3.5rem;
+    }
+  }
+</style>
