@@ -7,5 +7,10 @@ export default defineConfig({
   site: 'https://homageinclusiveservices.co.uk',
   output: 'static',
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // The enquiry confirmation page is noindex and only reached after a form submission.
+      filter: (page) => !page.includes('/enquiries/thank-you'),
+    }),
+  ],
 });

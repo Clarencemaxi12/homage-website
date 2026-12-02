@@ -80,7 +80,14 @@ const { variant = 'chips', class: className } = Astro.props;
     }
   }
 
+  /* 3 per row on laptops; all 5 in one row only on wide screens (about 1280px+) */
   @media (min-width: 64em) {
+    .values-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 80em) {
     .values-cards {
       grid-template-columns: repeat(5, minmax(0, 1fr));
     }

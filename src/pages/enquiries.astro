@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Steps from '../components/Steps.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import ContactDetails from '../components/ContactDetails.astro';
+import { site } from '../data/site';
+
+const formEnabled = site.enquiryFormEnabled;
+---
+
+<BaseLayout
+  title="Enquiries and referrals | Wickford, Essex"
+  description="Get in touch about support for adults aged 18+ in Wickford, Essex – for yourself, for someone you care for, or as a professional, school or college."
+>
+  <PageIntro title="Enquiries and referrals" eyebrow="Get in touch">
+    <p>We can talk about what support would work for you.</p>
+    <p>
+      Whether you are looking for support for yourself, for someone you care for, or you are a professional, school or
+      college, you are welcome to get in touch. {formEnabled ? 'Call, email or send us a short message.' : 'Please call or email us.'}
+    </p>
+    {
+      formEnabled && (
+        <p>
+          <a href="#enquiry-form" class="arrow-link">
+            Go to the enquiry form <span aria-hidden="true">↓</span>
+          </a>
+        </p>
+      )
+    }
+  </PageIntro>
+
+  <Steps />
+
+  <!-- Routes -->
+  <section class="section" aria-labelledby="routes-heading">
+    <div class="container">
+      <h2 id="routes-heading">Who is getting in touch?</h2>
+      <p class="lede">However you contact us, we will start with a conversation.</p>
+
+      <div class="routes">
+        <article class="route" aria-labelledby="route-you">
+          <h3 id="route-you">For you and your family</h3>
+          <p>
+            You can contact us yourself, or a family member, carer or friend can help you. Tell us a little about what you
+            would like to do, and we will arrange a time to talk – with no pressure and no commitment.
+          </p>
+        </article>
+
+        <article class="route route--gold" aria-labelledby="route-professionals">
+          <h3 id="route-professionals">For social workers and professionals</h3>
+          <p>We are happy to talk about a possible referral. A first conversation can cover:</p>
+          <ul>
+            <li>the person’s interests, strengths and goals</li>
+            <li>the kind of community and social support they are looking for</li>
+            <li>where they live and when support might be needed</li>
+            <li>how the person would like to be involved</li>
+          </ul>
+          <p class="route__note">
+            Please do not include confidential details in the form. Once we have spoken, we will agree a secure way to
+            share any information needed.
+          </p>
+        </article>
+
+        <article class="route" aria-labelledby="route-schools">
+          <h3 id="route-schools">For schools and colleges</h3>
+          <p>
+            We have a particular focus on young adults moving from education into adult life. If you are supporting a
+            student who is preparing to leave school or college, we would be glad to talk about how we could help with
+            that transition – for example with community activities, independent living skills or preparation for work
+            and volunteering.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form + other contact details -->
+  <section id="enquiry-form" class="section section--alt enquiry" aria-labelledby="enquiry-heading">
+    <div class="container enquiry__grid">
+      {
+        formEnabled ? (
+          <div class="enquiry__form">
+            <h2 id="enquiry-heading">Send us an enquiry</h2>
+            <EnquiryForm />
+          </div>
+        ) : (
+          <div class="enquiry__form">
+            <h2 id="enquiry-heading">Please call or email us</h2>
+            <p>Our online form is not available at the moment. You can contact us using the details below.</p>
+            <ContactDetails heading="Contact details" confirmedOnly />
+          </div>
+        )
+      }
+      {formEnabled && <ContactDetails class="enquiry__aside" />}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .routes {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .route {
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--turquoise);
+    border-radius: var(--radius-card);
+  }
+
+  .route--gold {
+    border-top-color: var(--gold);
+  }
+
+  .route h3 {
+    margin-bottom: 0.75rem;
+  }
+
+  .route p,
+  .route li {
+    font-size: 1rem;
+  }
+
+  .route p:last-child {
+    margin-bottom: 0;
+  }
+
+  .route ul {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+  }
+
+  .route li {
+    margin-bottom: 0.25rem;
+  }
+
+  .route__note {
+    padding: 0.75rem 1rem;
+    background: var(--grey-50);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+  }
+
+  .enquiry {
+    scroll-margin-top: 1rem;
+  }
+
+  .enquiry__grid {
+    display: grid;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .enquiry__form {
+    padding: 1.5rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+  }
+
+  .enquiry__form h2 {
+    margin-bottom: 1.25rem;
+  }
+
+  @media (min-width: 48em) {
+    .enquiry__form {
+      padding: 2.5rem;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .routes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .enquiry__grid {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 2rem;
+    }
+  }
+</style>

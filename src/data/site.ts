@@ -29,6 +29,13 @@ export const site = {
   /** How quickly we reply to enquiries, e.g. '2 working days'. */
   responseTime: '[X working days]',
 
+  /**
+   * Show the enquiry form (Netlify Forms) on the Enquiries page.
+   * Set to false to hide it; the page then asks people to call or email,
+   * showing only contact details that are confirmed (not placeholders).
+   */
+  enquiryFormEnabled: true,
+
   /** Location – public location only. Never add a private address. */
   location: 'Wickford, Essex',
   areasServed: ['Wickford', 'Basildon', 'Billericay'],

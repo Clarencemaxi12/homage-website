@@ -20,6 +20,8 @@
   --text-muted: #3d4a4d;
   --white: #ffffff;
   --on-dark: #d5ebe6;        /* body text on green backgrounds */
+  --error: #b3261e;          /* form error text and borders – 6.5:1 */
+  --input-border: #5f6e71;   /* form field borders – 5.1:1 (non-text needs 3:1) */
 
   /* Focus ring: dark green on light backgrounds, gold on dark backgrounds */
   --focus: var(--green-700);

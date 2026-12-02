@@ -35,6 +35,9 @@ param(
   [switch]$SkipScreenshots
 )
 
+# With -File, "-Pages /,/about/" arrives as one string: split it into a list.
+$Pages = @($Pages | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+
 # 'Continue', not 'Stop': in Windows PowerShell 5.1, harmless messages that
 # Edge/npm write to stderr would otherwise abort the script. Failures are
 # counted explicitly below instead.

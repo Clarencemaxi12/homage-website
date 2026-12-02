@@ -1,0 +1,51 @@
+---
+/**
+ * Enquiry confirmation page.
+ *
+ * IMPORTANT: this page is only reached after Netlify Forms has accepted a
+ * submission of the "enquiry" form (the form's action="/enquiries/thank-you/").
+ * Netlify processes the POST and then shows this page. Do not link to it from
+ * anywhere else, and do not treat it as working until real submissions have
+ * been tested on Netlify (CLAUDE.md: never show a "message sent" confirmation
+ * unless the form is actually connected and tested).
+ *
+ * It is set to noindex and excluded from the sitemap (astro.config.mjs).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Steps from '../../components/Steps.astro';
+import Button from '../../components/Button.astro';
+---
+
+<BaseLayout
+  title="Thank you for your enquiry"
+  description="Thank you for contacting Homage Inclusive Services. We have received your enquiry and will be in touch."
+  noindex
+>
+  <PageIntro title="Thank you for getting in touch" eyebrow="Enquiry received">
+    <p>We have received your enquiry. Thank you for taking the time to contact us.</p>
+    <p>We will look at your message and get back to you using the contact details you gave us.</p>
+  </PageIntro>
+
+  <Steps heading="What happens next" />
+
+  <section class="section" aria-labelledby="next-heading">
+    <div class="container">
+      <h2 id="next-heading">While you wait</h2>
+      <p class="lede">You might like to find out more about us and the support we offer.</p>
+      <div class="actions">
+        <Button href="/">Back to the homepage</Button>
+        <Button href="/services/" variant="secondary">Explore our services</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+</style>

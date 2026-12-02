@@ -1,0 +1,399 @@
+---
+/**
+ * Enquiry form – Netlify Forms.
+ *
+ * Netlify finds this form in the built HTML at deploy time (data-netlify="true").
+ * The hidden "form-name" input must match the form's name. "bot-field" is a
+ * honeypot: real people never see or fill it; Netlify discards submissions
+ * where it is filled in.
+ *
+ * Fields are limited by CLAUDE.md to: name, preferred contact details,
+ * enquiry type and a short message. Do not add fields without checking the brief.
+ *
+ * Without JavaScript: the browser's own `required` checks run and the form
+ * posts normally. With JavaScript: we switch to our own accessible validation
+ * (error summary + inline errors linked with aria-describedby) and a live
+ * character counter. Submitting still goes to Netlify in the normal way.
+ *
+ * Note: submissions only work on Netlify. In local preview the POST has nowhere
+ * to go – that is expected.
+ */
+
+interface Props {
+  /** id of the form element (used for "#…" links to the form). */
+  id?: string;
+}
+
+const { id = 'enquiry-form-fields' } = Astro.props;
+
+const MAX_MESSAGE = 1000;
+
+const enquiryTypes = [
+  'Support for myself',
+  'Support for someone I care for',
+  'Professional referral',
+  'School or college transition',
+  'Employer or community partnership',
+  'Working for Homage',
+  'Something else',
+];
+---
+
+<form
+  id={id}
+  class="enquiry-form"
+  name="enquiry"
+  method="POST"
+  action="/enquiries/thank-you/"
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  data-enquiry-form
+>
+  <input type="hidden" name="form-name" value="enquiry" />
+
+  <!-- Honeypot: hidden from everyone, including screen readers and keyboard users -->
+  <div class="honeypot" aria-hidden="true">
+    <label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <div class="notice" role="note">
+    <p>
+      <strong>Please do not include confidential medical information or care records.</strong> Just tell us a little
+      about what you would like to talk about. Read how we use your information in our{' '}
+      <a href="/privacy/">privacy policy</a>.
+    </p>
+  </div>
+
+  <div class="error-summary" tabindex="-1" aria-labelledby="error-summary-title" data-error-summary hidden>
+    <h3 id="error-summary-title">There is a problem</h3>
+    <ul data-error-list></ul>
+  </div>
+
+  <p class="form-intro">All four questions are required.</p>
+
+  <div class="field" data-field="enquiry-name">
+    <label for="enquiry-name">Your name <span class="field__required">(required)</span></label>
+    <p class="field__error" id="enquiry-name-error" hidden></p>
+    <input id="enquiry-name" name="name" type="text" autocomplete="name" required spellcheck="false" />
+  </div>
+
+  <div class="field" data-field="enquiry-contact">
+    <label for="enquiry-contact">How should we contact you? <span class="field__required">(required)</span></label>
+    <p class="field__hint" id="enquiry-contact-hint">A phone number or email address – whichever you prefer.</p>
+    <p class="field__error" id="enquiry-contact-error" hidden></p>
+    <input
+      id="enquiry-contact"
+      name="contact"
+      type="text"
+      required
+      spellcheck="false"
+      aria-describedby="enquiry-contact-hint"
+      data-describedby="enquiry-contact-hint"
+    />
+  </div>
+
+  <div class="field" data-field="enquiry-type">
+    <label for="enquiry-type">What is your enquiry about? <span class="field__required">(required)</span></label>
+    <p class="field__error" id="enquiry-type-error" hidden></p>
+    <select id="enquiry-type" name="enquiry-type" required>
+      <option value="">Please choose</option>
+      {enquiryTypes.map((type) => <option value={type}>{type}</option>)}
+    </select>
+  </div>
+
+  <div class="field" data-field="enquiry-message">
+    <label for="enquiry-message">Your message <span class="field__required">(required)</span></label>
+    <p class="field__hint" id="enquiry-message-hint">
+      Tell us briefly what you would like to talk about. Please do not include medical details.
+    </p>
+    <p class="field__error" id="enquiry-message-error" hidden></p>
+    <textarea
+      id="enquiry-message"
+      name="message"
+      rows="6"
+      maxlength={MAX_MESSAGE}
+      required
+      aria-describedby="enquiry-message-hint enquiry-message-count"
+      data-describedby="enquiry-message-hint enquiry-message-count"
+      data-max={MAX_MESSAGE}></textarea>
+    <p class="field__hint field__count" id="enquiry-message-count" data-count>
+      You can enter up to {MAX_MESSAGE} characters.
+    </p>
+    <p class="visually-hidden" aria-live="polite" data-count-live></p>
+  </div>
+
+  <button type="submit" class="button button--primary button--large">Send enquiry</button>
+</form>
+
+<script>
+  type Rule = { id: string; check: (value: string) => string };
+
+  const form = document.querySelector<HTMLFormElement>('[data-enquiry-form]');
+
+  if (form) {
+    // Our own validation replaces the browser's pop-up messages.
+    form.noValidate = true;
+
+    const summary = form.querySelector<HTMLElement>('[data-error-summary]')!;
+    const summaryList = form.querySelector<HTMLUListElement>('[data-error-list]')!;
+    const message = form.querySelector<HTMLTextAreaElement>('#enquiry-message')!;
+    const max = Number(message.dataset.max) || 1000;
+
+    const looksLikeEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    const looksLikePhone = (v: string) => /^[\d\s()+-]+$/.test(v) && v.replace(/\D/g, '').length >= 10;
+
+    const rules: Rule[] = [
+      { id: 'enquiry-name', check: (v) => (v.trim() ? '' : 'Enter your name') },
+      {
+        id: 'enquiry-contact',
+        check: (v) => {
+          const value = v.trim();
+          if (!value) return 'Enter a phone number or email address so we can get back to you';
+          if (!looksLikeEmail(value) && !looksLikePhone(value)) {
+            return 'Enter a phone number or email address, like 01268 123456 or name@example.com';
+          }
+          return '';
+        },
+      },
+      { id: 'enquiry-type', check: (v) => (v ? '' : 'Choose what your enquiry is about') },
+      {
+        id: 'enquiry-message',
+        check: (v) => {
+          if (!v.trim()) return 'Enter a short message';
+          if (v.length > max) return `Your message must be ${max} characters or fewer`;
+          return '';
+        },
+      },
+    ];
+
+    const getField = (id: string) =>
+      document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+    const showError = (id: string, text: string) => {
+      const field = getField(id);
+      const error = document.getElementById(`${id}-error`)!;
+      const base = field.dataset.describedby ?? '';
+      const wrapper = field.closest('.field');
+      if (text) {
+        error.innerHTML = '';
+        const prefix = document.createElement('span');
+        prefix.className = 'visually-hidden';
+        prefix.textContent = 'Error: ';
+        error.append(prefix, document.createTextNode(text));
+        error.hidden = false;
+        field.setAttribute('aria-invalid', 'true');
+        field.setAttribute('aria-describedby', `${id}-error ${base}`.trim());
+        wrapper?.classList.add('field--error');
+      } else {
+        error.hidden = true;
+        error.textContent = '';
+        field.removeAttribute('aria-invalid');
+        if (base) field.setAttribute('aria-describedby', base);
+        else field.removeAttribute('aria-describedby');
+        wrapper?.classList.remove('field--error');
+      }
+    };
+
+    const validate = () =>
+      rules
+        .map((rule) => ({ id: rule.id, text: rule.check(getField(rule.id).value) }))
+        .map((result) => {
+          showError(result.id, result.text);
+          return result;
+        })
+        .filter((result) => result.text);
+
+    form.addEventListener('submit', (event) => {
+      const errors = validate();
+      if (errors.length === 0) {
+        summary.hidden = true;
+        return; // let the browser post the form to Netlify
+      }
+      event.preventDefault();
+      summaryList.innerHTML = '';
+      for (const error of errors) {
+        const li = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = `#${error.id}`;
+        link.textContent = error.text;
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          getField(error.id).focus();
+        });
+        li.append(link);
+        summaryList.append(li);
+      }
+      summary.hidden = false;
+      summary.focus();
+    });
+
+    // Once a field has shown an error, re-check it as the person corrects it.
+    for (const rule of rules) {
+      const field = getField(rule.id);
+      const recheck = () => {
+        if (field.getAttribute('aria-invalid') === 'true') showError(rule.id, rule.check(field.value));
+      };
+      field.addEventListener('input', recheck);
+      field.addEventListener('change', recheck);
+    }
+
+    // Character counter: updates visually straight away; announces to screen
+    // readers only after typing pauses, so it isn't read out on every key press.
+    const count = form.querySelector<HTMLElement>('[data-count]')!;
+    const live = form.querySelector<HTMLElement>('[data-count-live]')!;
+    let timer: number | undefined;
+    const countText = () => {
+      const remaining = max - message.value.length;
+      return remaining === 1 ? 'You have 1 character remaining' : `You have ${remaining} characters remaining`;
+    };
+    const updateCount = () => {
+      count.textContent = countText();
+      count.classList.toggle('field__count--low', max - message.value.length <= 50);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        live.textContent = countText();
+      }, 1000);
+    };
+    count.textContent = countText();
+    message.addEventListener('input', updateCount);
+  }
+</script>
+
+<style>
+  .enquiry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .notice {
+    padding: 1rem 1.25rem;
+    background: var(--placeholder-bg);
+    border-left: 5px solid var(--gold);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  .notice p {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .form-intro {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text-muted);
+  }
+
+  .error-summary {
+    padding: 1.25rem 1.5rem;
+    border: 4px solid var(--error);
+    border-radius: var(--radius-sm);
+  }
+
+  .error-summary:focus {
+    outline: 3px solid var(--green-700);
+    outline-offset: 3px;
+  }
+
+  .error-summary h3 {
+    margin: 0 0 0.75rem;
+    color: var(--error);
+    font-size: 1.1875rem;
+  }
+
+  .error-summary ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  .error-summary :global(a) {
+    color: var(--error);
+    font-weight: 700;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .field--error {
+    padding-left: 1rem;
+    border-left: 4px solid var(--error);
+  }
+
+  label {
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .field__required {
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
+  .field__hint {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text-muted);
+  }
+
+  .field__error {
+    margin: 0;
+    color: var(--error);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.625rem 0.75rem;
+    border: 2px solid var(--input-border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text);
+    font: inherit;
+    font-size: 1.0625rem;
+  }
+
+  textarea {
+    min-height: 9rem;
+    resize: vertical;
+  }
+
+  select {
+    appearance: auto;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--green-700);
+    outline-offset: 2px;
+    border-color: var(--green-700);
+  }
+
+  [aria-invalid='true'] {
+    border-color: var(--error);
+  }
+
+  .field__count--low {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  button {
+    align-self: flex-start;
+  }
+</style>

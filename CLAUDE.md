@@ -15,6 +15,7 @@ Claude Code reads this file at the start of every session. These rules apply to 
 - Netlify free plan: 300 credits/month, each production deploy costs 15 credits. Don't suggest frequent deploys; preview locally with `npm run dev`.
 - Keep dependencies to the minimum. Ask before adding any npm package.
 - On Windows, never edit files via PowerShell Get-Content/Set-Content; use the Edit tool.
+- Never modify scripts/check.ps1 without first showing me the change and getting my approval.
 
 ## Project structure (keep it like this)
 - `src/data/site.ts` – the ONLY place for business details: company name, legal name, company number, phone, email, contact hours, area, domain, social links. Every page/component reads from here.

@@ -1,0 +1,97 @@
+---
+/**
+ * Contact details from site.ts.
+ * - Default: shows every detail; placeholders appear highlighted as text, never as links.
+ * - confirmedOnly: shows only details that are confirmed (used when the enquiry
+ *   form is switched off, so we never ask people to use a placeholder).
+ */
+import SiteValue from './SiteValue.astro';
+import { site, phoneHref, emailHref, isPlaceholder } from '../data/site';
+
+interface Props {
+  heading?: string;
+  confirmedOnly?: boolean;
+  class?: string;
+}
+
+const { heading = 'Other ways to get in touch', confirmedOnly = false, class: className } = Astro.props;
+
+const showPhone = !confirmedOnly || !isPlaceholder(site.phone);
+const showEmail = !confirmedOnly || !isPlaceholder(site.email);
+const showHours = !confirmedOnly || !isPlaceholder(site.contactHours);
+const nothingConfirmed = confirmedOnly && !showPhone && !showEmail;
+---
+
+<div class:list={['contact-details', className]}>
+  <h2 class="contact-details__heading">{heading}</h2>
+  {
+    nothingConfirmed ? (
+      <p>Our phone number and email address will be added here soon.</p>
+    ) : (
+      <dl class="contact-details__list">
+        {showPhone && (
+          <div>
+            <dt>Phone</dt>
+            <dd>
+              <SiteValue value={site.phone} href={phoneHref()} />
+            </dd>
+          </div>
+        )}
+        {showEmail && (
+          <div>
+            <dt>Email</dt>
+            <dd>
+              <SiteValue value={site.email} href={emailHref()} />
+            </dd>
+          </div>
+        )}
+        {showHours && (
+          <div>
+            <dt>When you can contact us</dt>
+            <dd>
+              <SiteValue value={site.contactHours} />
+            </dd>
+          </div>
+        )}
+        <div>
+          <dt>Where we work</dt>
+          <dd>Based in {site.location}, supporting adults in {site.areaSummary}.</dd>
+        </div>
+      </dl>
+    )
+  }
+</div>
+
+<style>
+  .contact-details {
+    padding: 1.5rem;
+    background: var(--mint-50);
+    border-radius: var(--radius-card);
+  }
+
+  .contact-details__heading {
+    font-size: 1.3125rem;
+    margin-bottom: 1rem;
+  }
+
+  .contact-details__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0;
+  }
+
+  dt {
+    font-weight: 700;
+    color: var(--green-700);
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  dd a {
+    font-weight: 600;
+  }
+</style>
