@@ -1,0 +1,88 @@
+---
+/**
+ * Our values, from site.ts.
+ * - variant="chips": small pills (homepage founder section)
+ * - variant="cards": name + one sentence each (About page)
+ */
+import { site } from '../data/site';
+
+interface Props {
+  variant?: 'chips' | 'cards';
+  class?: string;
+}
+
+const { variant = 'chips', class: className } = Astro.props;
+---
+
+{
+  variant === 'chips' ? (
+    <ul role="list" class:list={['values-chips', className]} aria-label="Our values">
+      {site.values.map((value) => <li>{value.name}</li>)}
+    </ul>
+  ) : (
+    <ul role="list" class:list={['values-cards', className]}>
+      {site.values.map((value) => (
+        <li class="value-card">
+          <h3>{value.name}</h3>
+          <p>{value.description}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .values-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+
+  .values-chips li {
+    padding: 0.375rem 1rem;
+    background: var(--mint-50);
+    color: var(--green-700);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .values-cards {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .value-card {
+    padding: 1.25rem 1.5rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--turquoise);
+    border-radius: var(--radius-card);
+  }
+
+  .value-card:nth-child(even) {
+    border-top-color: var(--gold);
+  }
+
+  .value-card h3 {
+    margin: 0 0 0.375rem;
+  }
+
+  .value-card p {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  @media (min-width: 40em) {
+    .values-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .values-cards {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+</style>

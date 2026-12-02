@@ -1,13 +1,25 @@
 ---
-/** Meet our founder – Honorie Anang, with values chips. */
+/**
+ * Meet our founder – Honorie Anang.
+ * Homepage: with values chips and a "More about us" link (the defaults).
+ * About page: <Founder showValues={false} showMoreLink={false} />
+ */
 import ImagePlaceholder from './ImagePlaceholder.astro';
 import TextWithPlaceholders from './TextWithPlaceholders.astro';
+import Values from './Values.astro';
 import { site } from '../data/site';
 
+interface Props {
+  showValues?: boolean;
+  showMoreLink?: boolean;
+  class?: string;
+}
+
+const { showValues = true, showMoreLink = true, class: className } = Astro.props;
 const { founder } = site;
 ---
 
-<section class="section founder" aria-labelledby="founder-heading">
+<section class:list={['section', 'founder', className]} aria-labelledby="founder-heading">
   <div class="container founder__inner">
     <ImagePlaceholder class="founder__photo" label={`professional photo of ${founder.name} (to be supplied)`} />
     <div class="founder__text">
@@ -15,18 +27,16 @@ const { founder } = site;
       <h2 id="founder-heading">{founder.name}, {founder.role}</h2>
       <p>
         <TextWithPlaceholders
-          text={`Honorie brings ${founder.yearsExperience} experience supporting adults and leading services, with a background as a ${founder.background}.`}
+          text={`Honorie brings ${founder.yearsExperience} experience supporting adults and leading services, with a background as a ${founder.background} and service lead.`}
         />
       </p>
       <p>
-        Honorie started {site.name} to help adults build confidence and independence in a way that respects each person’s
+        She started {site.name} to help adults build confidence and independence in a way that respects each person’s
         choices.
       </p>
       <p class="founder__scope">We provide community and social support. We do not provide nursing or clinical treatment.</p>
-      <ul role="list" class="values" aria-label="Our values">
-        {site.values.map((value) => <li>{value}</li>)}
-      </ul>
-      <a href="/about/" class="arrow-link">More about us <span aria-hidden="true">→</span></a>
+      {showValues && <Values variant="chips" class="founder__values" />}
+      {showMoreLink && <a href="/about/" class="arrow-link">More about us <span aria-hidden="true">→</span></a>}
     </div>
   </div>
 </section>
@@ -48,20 +58,12 @@ const { founder } = site;
     color: var(--text-muted);
   }
 
-  .values {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.625rem;
+  .founder__text > :global(.founder__values) {
     margin-bottom: 1.5rem;
   }
 
-  .values li {
-    padding: 0.375rem 1rem;
-    background: var(--mint-50);
-    color: var(--green-700);
-    border-radius: var(--radius-pill);
-    font-size: var(--text-sm);
-    font-weight: 700;
+  .founder__scope:last-child {
+    margin-bottom: 0;
   }
 
   @media (min-width: 48em) {

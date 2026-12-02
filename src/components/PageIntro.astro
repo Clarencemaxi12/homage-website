@@ -1,0 +1,57 @@
+---
+/**
+ * Intro band at the top of inner pages: eyebrow, the page's H1 and intro text.
+ * <PageIntro title="About Homage Inclusive Services" eyebrow="About us">
+ *   <p>Intro text…</p>
+ * </PageIntro>
+ */
+interface Props {
+  title: string;
+  eyebrow?: string;
+}
+
+const { title, eyebrow } = Astro.props;
+---
+
+<section class="page-intro" aria-labelledby="page-title">
+  <div class="container">
+    <div class="page-intro__text">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1 id="page-title">{title}</h1>
+      <div class="page-intro__body">
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-intro {
+    background: var(--mint-50);
+    padding-block: clamp(2rem, 5vw, 4rem);
+    border-bottom-right-radius: clamp(48px, 8vw, 120px);
+  }
+
+  .page-intro__text {
+    max-width: 46rem;
+  }
+
+  .page-intro h1 {
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+    margin-bottom: 1rem;
+  }
+
+  .page-intro__body :global(p) {
+    font-size: 1.0625rem;
+  }
+
+  .page-intro__body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  @media (min-width: 48em) {
+    .page-intro__body :global(p) {
+      font-size: 1.25rem;
+    }
+  }
+</style>

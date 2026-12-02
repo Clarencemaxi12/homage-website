@@ -1,0 +1,269 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ImagePlaceholder from '../components/ImagePlaceholder.astro';
+import Values from '../components/Values.astro';
+import Founder from '../components/Founder.astro';
+import WhatWeDo from '../components/WhatWeDo.astro';
+import CTABand from '../components/CTABand.astro';
+import { site } from '../data/site';
+
+const approach = [
+  {
+    title: 'Your interests',
+    text: 'We start with what you enjoy and what you would like to try.',
+  },
+  {
+    title: 'Your goals',
+    text: 'We talk about what you would like to work towards, big or small, and plan support around it.',
+  },
+  {
+    title: 'Your routine',
+    text: 'Support fits around your week and the way you like to do things.',
+  },
+];
+---
+
+<BaseLayout
+  title="About us | Adults 18+ in Wickford, Essex"
+  description="Find out about Homage Inclusive Services: community and social support for adults aged 18+ in Wickford, Essex – who we support, our approach, our values and our founder."
+>
+  <PageIntro title={`About ${site.name}`} eyebrow="About us">
+    <p>
+      We are a support service based in {site.location}, for {site.audience}. We help people build confidence, make
+      choices about their daily lives, develop practical skills, explore their interests, take part in their communities
+      and develop independence – at their own pace.
+    </p>
+  </PageIntro>
+
+  <!-- Who we support -->
+  <section class="section" aria-labelledby="who-heading">
+    <div class="container who">
+      <div class="who__text">
+        <h2 id="who-heading">Who we support</h2>
+        <p>We support {site.audience}, including:</p>
+        <ul class="who__list">
+          <li>adults with learning disabilities</li>
+          <li>autistic adults</li>
+          <li>adults with other support needs</li>
+        </ul>
+        <div class="callout">
+          <h3>Moving on from school or college</h3>
+          <p>
+            We have a particular focus on young adults moving from school or college into adult life. Some people need more
+            time and support to explore work, volunteering and independence – and that’s fine. We can go at a pace that
+            suits you.
+          </p>
+        </div>
+      </div>
+      <ImagePlaceholder class="who__photo" label="young adult and support worker walking through a town centre" />
+    </div>
+  </section>
+
+  <!-- Our approach -->
+  <section class="section section--alt" aria-labelledby="approach-heading">
+    <div class="container">
+      <h2 id="approach-heading">Our approach</h2>
+      <p class="approach__question">What would you like to do?</p>
+      <p class="lede">
+        That’s where we start. Your support is built around you – not the other way round.
+      </p>
+      <ul role="list" class="approach__grid">
+        {
+          approach.map((item) => (
+            <li class="approach__card">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="approach__note">
+        You make the choices. If you would like a family member, carer or professional to be involved, they can be part of
+        the conversation too.
+      </p>
+    </div>
+  </section>
+
+  <!-- Our values -->
+  <section class="section" aria-labelledby="values-heading">
+    <div class="container">
+      <h2 id="values-heading">Our values</h2>
+      <p class="lede">These guide how we work with every person we support.</p>
+      <Values variant="cards" class="values-section__cards" />
+    </div>
+  </section>
+
+  <Founder showValues={false} showMoreLink={false} class="section--alt" />
+
+  <WhatWeDo />
+
+  <!-- Where we work -->
+  <section class="section section--mint" aria-labelledby="where-heading">
+    <div class="container where">
+      <div class="where__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
+          <circle cx="12" cy="9.5" r="2.5" />
+        </svg>
+      </div>
+      <div>
+        <h2 id="where-heading">Where we work</h2>
+        <p>We are based in {site.location} and support adults in {site.areaSummary}.</p>
+        <ul role="list" class="where__areas" aria-label="Areas we cover">
+          {site.areasServed.map((area) => <li>{area}</li>)}
+          <li>Nearby areas</li>
+        </ul>
+        <p class="where__note">Live nearby and not sure whether we cover your area? Please get in touch and ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  /* Who we support */
+  .who {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .who__list {
+    margin: 0 0 1.5rem;
+    padding-left: 1.25rem;
+  }
+
+  .who__list li {
+    margin-bottom: 0.25rem;
+  }
+
+  .who__list li::marker {
+    color: var(--green-700);
+  }
+
+  .callout {
+    padding: 1.25rem 1.5rem;
+    background: var(--mint-50);
+    border-left: 5px solid var(--turquoise);
+    border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  }
+
+  .callout h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  .callout p {
+    margin: 0;
+  }
+
+  .who > :global(.who__photo) {
+    height: 240px;
+    border-radius: 24px 120px 24px 120px;
+  }
+
+  /* Our approach */
+  .approach__question {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 1.3125rem;
+    font-weight: 600;
+    color: var(--link);
+  }
+
+  .approach__grid {
+    display: grid;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .approach__card {
+    padding: 1.25rem 1.5rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+  }
+
+  .approach__card h3 {
+    margin-bottom: 0.375rem;
+  }
+
+  .approach__card p {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .approach__note {
+    margin: 0;
+    max-width: 46rem;
+  }
+
+  /* Values */
+  .container > :global(.values-section__cards) {
+    margin-top: 1.5rem;
+  }
+
+  /* Where we work */
+  .where {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .where__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--turquoise);
+  }
+
+  .where__areas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin: 0 0 1rem;
+  }
+
+  .where__areas li {
+    padding: 0.375rem 1rem;
+    background: var(--white);
+    color: var(--green-700);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .where__note {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  @media (min-width: 48em) {
+    .who {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+    }
+
+    .who > :global(.who__photo) {
+      height: 380px;
+      border-radius: 32px 180px 32px 180px;
+    }
+
+    .approach__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .where {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+  }
+</style>

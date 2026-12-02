@@ -56,7 +56,17 @@ export const site = {
     background: '[registered nurse – wording to confirm]',
   },
 
-  values: ['Dignity', 'Choice', 'Inclusion', 'Respect', 'Your strengths'],
+  /** Our values – short name (used for chips) and one plain-English sentence. */
+  values: [
+    { name: 'Dignity', description: 'We treat every person as an adult, with care, privacy and dignity.' },
+    { name: 'Choice', description: 'You decide what you would like to do, and we support your choices.' },
+    { name: 'Inclusion', description: 'Everyone should be able to take part in their local community.' },
+    { name: 'Respect', description: 'We listen to you and respect your views and the way you like to live.' },
+    {
+      name: 'Your strengths',
+      description: 'We recognise what you are good at and what interests you, and build on it.',
+    },
+  ],
 
   /** How support is paid for – not yet confirmed. Do not invent prices or funding routes. */
   fundingInfo: '[HOW SUPPORT IS PAID FOR – to be confirmed]',
