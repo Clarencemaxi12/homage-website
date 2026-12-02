@@ -64,6 +64,10 @@ const p = site.privacy;
         <li>your short message</li>
       </ul>
       <p>
+        When you send the form, Netlify (the company that handles our enquiry form) also automatically records your
+        device’s internet (IP) address and the date and time you sent it.
+      </p>
+      <p>
         If you contact us by phone or email instead, we collect the information you choose to give us in the same way.
       </p>
       <p>
@@ -101,7 +105,8 @@ const p = site.privacy;
         <li>Within {site.name}: <SiteValue value={p.whoHasAccess} />.</li>
         <li>Our email provider, <SiteValue value={p.emailProvider} />, which stores the emails we send and receive.</li>
         <li>
-          Netlify, which hosts this website and handles our enquiry form. Netlify stores form submissions on our behalf.
+          Netlify, which hosts this website and handles our enquiry form. Netlify stores form submissions on our behalf,
+          including the IP address and time of submission it records.
           Like any website host, it also processes technical information such as your device’s internet (IP) address so
           that it can deliver the website to you and keep it secure.
         </li>
@@ -119,6 +124,10 @@ const p = site.privacy;
       <p>
         We keep enquiry information for <SiteValue value={p.retentionPeriod} />, then delete it. If you go on to use
         our services, we will explain separately how we look after the information we need to support you.
+      </p>
+      <p>
+        Enquiry form submissions, including the IP address and time of submission, are stored in our Netlify account
+        until we delete them, in line with this retention period (<SiteValue value={p.retentionPeriod} />).
       </p>
 
       <h2 id="your-rights">Your rights</h2>
