@@ -26,6 +26,7 @@ interface Props {
 
 const { photo: slotId, class: className, sizes = '(min-width: 64em) 640px, 100vw', eager = false } = Astro.props;
 const slot = photos[slotId];
+const position = 'position' in slot ? slot.position : undefined;
 
 // Every image in src/assets/photos/, keyed by file name.
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.{jpg,jpeg,png,webp,avif}', {
@@ -56,6 +57,7 @@ if (slot.file) {
       sizes={sizes}
       loading={eager ? 'eager' : 'lazy'}
       fetchpriority={eager ? 'high' : 'auto'}
+      style={position ? `object-position: ${position}` : undefined}
       class:list={['photo-slot', className]}
     />
   ) : (

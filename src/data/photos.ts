@@ -25,48 +25,55 @@ export interface PhotoSlot {
   shows: string;
   /** Where the photo appears. */
   pages: string;
+  /**
+   * Optional focal point when the photo is cropped to fit its box (CSS
+   * object-position), e.g. '70% 50%' keeps the right-hand side in view.
+   * Default: centre.
+   */
+  position?: string;
 }
 
 export const photos = {
   'home-hero': {
-    file: '',
-    alt: '',
+    file: 'home-hero.jpg',
+    alt: 'Two young adults chatting at a small table outside a café, the man facing the camera smiling.',
     shows: 'two adults chatting and laughing in a local café, one choosing from the menu',
     pages: 'Homepage – hero',
   },
   'service-community': {
-    file: '',
-    alt: '',
+    file: 'service-community.jpg',
+    alt: 'Two young adults sitting side by side in a library, smiling as they look through a book together.',
     shows: 'adults at a library or community group',
     pages: 'Homepage – services card; Our services – Community and social support',
   },
   'service-pa-support': {
-    file: '',
-    alt: '',
+    file: 'service-pa-support.jpg',
+    alt: 'A young woman in glasses and an older woman sitting together at a sunny café table, planning something on a laptop over coffee.',
+    position: '70% 50%',
     shows: 'adult and support worker planning an outing',
     pages: 'Homepage – services card; Our services – One-to-one PA support',
   },
   'service-independent-living': {
-    file: '',
-    alt: '',
+    file: 'service-independent-living.jpg',
+    alt: 'A smiling young man in a camel coat checks his phone at a tram stop, with a tram waiting behind him.',
     shows: 'adult checking a bus timetable',
     pages: 'Homepage – services card; Our services – Independent living skills',
   },
   'service-work-preparation': {
-    file: '',
-    alt: '',
+    file: 'service-work-preparation.jpg',
+    alt: 'Two adults sorting donated clothes and food into clear plastic tubs at a long table by large windows.',
     shows: 'adults sorting and packing items',
     pages: 'Homepage – services card; Our services – Preparation for work and volunteering',
   },
   'service-daytime-programme': {
-    file: '',
-    alt: '',
+    file: 'service-daytime-programme.jpg',
+    alt: 'Three young adults at a craft table in an art studio, two leaning in with smiles to see a decorative piece the third has made.',
     shows: 'adults taking part in a group learning activity (illustrative only)',
     pages: 'Our services – Daytime learning programme (in development)',
   },
   'about-who': {
-    file: '',
-    alt: '',
+    file: 'about-who.jpg',
+    alt: 'Two young men making their way along a sunny riverside path, one walking and one using a wheelchair.',
     shows: 'young adult and support worker walking through a town centre',
     pages: 'About us – Who we support',
   },

@@ -17,15 +17,28 @@ each time you add a photo, so we can always show we're allowed to use it.
    its `alt` text (a short description of what the photo shows).
 4. Fill in the photographer, source URL and licence below.
 
+## Licence
+
+All stock photos below come from Pexels under the Pexels License
+(https://www.pexels.com/license/): free for commercial use on a website, no
+attribution required. Conditions that apply to us: identifiable people must not
+be shown in a bad light, and we must not imply that the people pictured endorse
+us. Downloaded as the "Large" size (1920 px wide) from images.pexels.com.
+Licence confirmed on each photo's page on 2 December 2026.
+
 ## Photo slots
+
+"What the photo should show" is the original brief. Where the chosen photo
+differs: service-independent-living shows a tram stop and a phone rather than a
+bus timetable; about-who shows a riverside path rather than a town centre.
 
 | Slot | File name | Page(s) | What the photo should show | Photographer | Source URL | Licence |
 | --- | --- | --- | --- | --- | --- | --- |
-| home-hero | home-hero.jpg | Homepage – hero | Two adults chatting and laughing in a local café, one choosing from the menu | | | |
-| service-community | service-community.jpg | Homepage – services card; Our services – Community and social support | Adults at a library or community group | | | |
-| service-pa-support | service-pa-support.jpg | Homepage – services card; Our services – One-to-one PA support | Adult and support worker planning an outing | | | |
-| service-independent-living | service-independent-living.jpg | Homepage – services card; Our services – Independent living skills | Adult checking a bus timetable | | | |
-| service-work-preparation | service-work-preparation.jpg | Homepage – services card; Our services – Preparation for work and volunteering | Adults sorting and packing items | | | |
-| service-daytime-programme | service-daytime-programme.jpg | Our services – Daytime learning programme (in development) | Adults taking part in a group learning activity (illustrative only – no real venue) | | | |
-| about-who | about-who.jpg | About us – Who we support | Young adult and support worker walking through a town centre | | | |
+| home-hero | home-hero.jpg | Homepage – hero | Two adults chatting and laughing in a local café, one choosing from the menu | Gustavo Fring | https://www.pexels.com/photo/man-and-woman-sitting-at-an-outdoor-table-in-a-cafe-talking-and-smiling-7156294/ | Pexels License |
+| service-community | service-community.jpg | Homepage – services card; Our services – Community and social support | Adults at a library or community group | Yaroslav Shuraev | https://www.pexels.com/photo/a-man-and-woman-reading-a-book-in-the-library-6279984/ | Pexels License |
+| service-pa-support | service-pa-support.jpg | Homepage – services card; Our services – One-to-one PA support | Adult and support worker planning an outing | Cliff Booth | https://www.pexels.com/photo/women-at-the-shop-having-a-meeting-4058318/ | Pexels License |
+| service-independent-living | service-independent-living.jpg | Homepage – services card; Our services – Independent living skills | Adult checking a bus timetable | Gustavo Fring | https://www.pexels.com/photo/man-in-a-beige-coat-on-a-street-with-puddles-and-tram-in-background-6699502/ | Pexels License |
+| service-work-preparation | service-work-preparation.jpg | Homepage – services card; Our services – Preparation for work and volunteering | Adults sorting and packing items | Julia M Cameron | https://www.pexels.com/photo/woman-with-dreadlocks-and-man-in-yellow-t-shirt-sorting-clothes-standing-next-to-each-other-6994855/ | Pexels License |
+| service-daytime-programme | service-daytime-programme.jpg | Our services – Daytime learning programme (in development) | Adults taking part in a group learning activity (illustrative only – no real venue) | Thirdman | https://www.pexels.com/photo/people-inside-an-art-studio-7256195/ | Pexels License |
+| about-who | about-who.jpg | About us – Who we support | Young adult and support worker walking through a town centre | Kampus Production | https://www.pexels.com/photo/men-strolling-along-the-riverside-8777813/ | Pexels License |
 | founder | founder.jpg | Homepage – Meet our founder; About us – founder section | Professional photo of Honorie Anang (real photo, supplied by Honorie – not stock) | | | |
