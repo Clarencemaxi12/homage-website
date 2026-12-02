@@ -1,0 +1,78 @@
+---
+/**
+ * Accessibility statement.
+ * Keep "Known limitations" honest: update it whenever something is fixed or
+ * a new issue is found, and update the "Last reviewed" date in site.ts.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import SiteValue from '../components/SiteValue.astro';
+import { site, emailHref, phoneHref } from '../data/site';
+---
+
+<BaseLayout
+  title="Accessibility statement"
+  description="How we make the Homage Inclusive Services website easy to use for everyone, what we know still needs work, and how to ask for information in another format."
+>
+  <PageIntro title="Accessibility statement" eyebrow="Using this website">
+    <p>We want everyone to be able to use this website, including people with disabilities.</p>
+  </PageIntro>
+
+  <section class="section">
+    <div class="container prose">
+      <p class="page-meta">Last reviewed: <SiteValue value={site.accessibility.lastReviewed} /></p>
+
+      <h2 id="our-aim">Our aim</h2>
+      <p>
+        We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. These are the guidelines
+        widely used to make websites work for people with a wide range of needs.
+      </p>
+
+      <h2 id="what-we-have-done">What we have done</h2>
+      <ul>
+        <li>You can use the whole website with a keyboard, and you can always see which item is selected.</li>
+        <li>A “Skip to main content” link lets you jump past the menu.</li>
+        <li>Text and buttons have strong colour contrast, and we never rely on colour alone to give information.</li>
+        <li>Pages use clear headings in a logical order, so screen readers can move around them easily.</li>
+        <li>
+          Every question on our enquiry form has a label. If something needs correcting, we tell you clearly what and
+          where.
+        </li>
+        <li>The website works without JavaScript. The menu, questions and form all still work if it is switched off.</li>
+        <li>The website works on small screens, and when you zoom in to 200% or more.</li>
+        <li>If you have asked your device to reduce motion, the website does not use animated scrolling.</li>
+        <li>We use plain language and short paragraphs.</li>
+      </ul>
+
+      <h2 id="known-limitations">Known limitations</h2>
+      <p>We know some things are not finished yet:</p>
+      <ul>
+        <li>
+          Photos have not been added yet. When they are, each will have a text description (alt text) for people who
+          cannot see them, or will be marked as decorative.
+        </li>
+        <li>
+          The website has not yet been tested by an independent accessibility specialist or by people using a full
+          range of assistive technology.
+        </li>
+        <li>Some business details are not confirmed yet and are shown highlighted until they are.</li>
+      </ul>
+      <p>We will update this statement as we fix these.</p>
+
+      <h2 id="contact">Need information in a different format, or found a problem?</h2>
+      <p>
+        If you need information from this website in a different format – such as large print, easy read or a phone
+        call where we talk it through – or if you find something on the website hard to use, please tell us.
+      </p>
+      <ul>
+        <li>Phone: <SiteValue value={site.phone} href={phoneHref()} /></li>
+        <li>Email: <SiteValue value={site.email} href={emailHref()} /></li>
+        <li><a href="/contact/">Send us a message using our contact form</a></li>
+      </ul>
+      <p>
+        Please tell us which page you were on and what the problem was. We will reply within{' '}
+        <SiteValue value={site.responseTime} />. Someone can contact us for you if that is easier.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -79,6 +79,20 @@ export const site = {
   fundingInfo: '[HOW SUPPORT IS PAID FOR – to be confirmed]',
 
   photoDisclaimer: 'Photos are illustrative and do not show people who use our services.',
+
+  /** Privacy notice details (/privacy/) – all to be confirmed. */
+  privacy: {
+    icoNumber: '[ICO REGISTRATION NUMBER – to be confirmed]',
+    whoHasAccess: '[WHO HAS ACCESS – e.g. named roles]',
+    emailProvider: '[EMAIL PROVIDER]',
+    retentionPeriod: '[RETENTION PERIOD]',
+    lastUpdated: '[DATE]',
+  },
+
+  /** Accessibility statement (/accessibility/). */
+  accessibility: {
+    lastReviewed: '[DATE]',
+  },
 } as const;
 
 /* ------------------------------------------------------------------ */
