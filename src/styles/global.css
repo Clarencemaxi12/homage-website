@@ -1,0 +1,258 @@
+/* ==========================================================================
+   Homage Inclusive Services – global styles and design tokens
+   See CLAUDE.md "Design system". Contrast ratios are against white.
+   ========================================================================== */
+
+:root {
+  /* Colour */
+  --green-700: #01533f;      /* primary: headings, buttons, header – 9.1:1 */
+  --green-900: #013b2d;      /* footer background */
+  --mint-50: #eef6f4;        /* hero / CTA panels */
+  --grey-50: #f5f8f7;        /* alternate sections */
+  --border: #dce7e4;
+  --turquoise: #27bfac;      /* DECORATIVE ONLY – 2.3:1, never text on white */
+  --link: #13786c;           /* links – 5.3:1 */
+  --link-hover: var(--green-700);
+  --gold: #e5a801;           /* accent only – never text on white */
+  --placeholder-bg: #fdf3d6;
+  --placeholder-text: #5c4300;
+  --text: #1f2a2e;
+  --text-muted: #3d4a4d;
+  --white: #ffffff;
+  --on-dark: #d5ebe6;        /* body text on green backgrounds */
+
+  /* Focus ring: dark green on light backgrounds, gold on dark backgrounds */
+  --focus: var(--green-700);
+
+  /* Typography */
+  --font-heading: 'Lexend', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-base: 1.0625rem;    /* 17px mobile */
+  --text-sm: 0.9375rem;      /* 15px */
+  --line-height: 1.6;
+
+  /* Shape */
+  --radius-pill: 999px;
+  --radius-card: 16px;
+  --radius-sm: 12px;
+  --radius-hero: 200px 24px 200px 24px;
+
+  /* Layout */
+  --container: 80rem;        /* 1280px – wide enough for the full desktop nav on one line */
+  --gutter: clamp(1.25rem, 4vw, 2rem);
+  --section-space: clamp(2.5rem, 6vw, 4.5rem);
+
+  --shadow-soft: 0 8px 24px rgb(1 83 63 / 0.12);
+}
+
+@media (min-width: 48em) {
+  :root {
+    --text-base: 1.125rem;   /* 18px desktop */
+  }
+}
+
+/* ----- Reset / base ----- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--line-height);
+  color: var(--text);
+  background: var(--white);
+  overflow-wrap: break-word;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  color: var(--green-700);
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  font-weight: 700;
+}
+
+h1 { font-size: clamp(2.125rem, 1.4rem + 3vw, 3.5rem); line-height: 1.1; }
+h2 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); }
+h3 { font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.3125rem); font-weight: 600; }
+h4 { font-size: 1.125rem; font-weight: 600; }
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration-thickness: 2px;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ----- Focus ----- */
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Sections with a dark background set this class to switch the focus ring to gold */
+.on-dark {
+  --focus: var(--gold);
+}
+
+/* ----- Layout helpers ----- */
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* ----- Skip link ----- */
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  background: var(--white);
+  color: var(--green-700);
+  font-weight: 700;
+  border: 3px solid var(--green-700);
+  border-radius: var(--radius-sm);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* ----- Placeholders (unconfirmed details) ----- */
+
+.placeholder {
+  background: var(--placeholder-bg);
+  color: var(--placeholder-text);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ----- Buttons ----- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 44px;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--green-700);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.button--primary {
+  background: var(--green-700);
+  color: var(--white);
+}
+
+.button--primary:hover {
+  background: var(--green-900);
+  border-color: var(--green-900);
+  color: var(--white);
+}
+
+.button--secondary {
+  background: var(--white);
+  color: var(--green-700);
+}
+
+.button--secondary:hover {
+  background: var(--mint-50);
+  color: var(--green-700);
+}
+
+.button--large {
+  padding: 0.9rem 1.75rem;
+  font-size: 1.0625rem;
+}
+
+@media (min-width: 48em) {
+  .button--large {
+    font-size: 1.125rem;
+  }
+}
+
+/* ----- Reduced motion ----- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

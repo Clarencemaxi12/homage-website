@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Environment variables and secrets
+.env*
+
+# Netlify local folder
+.netlify/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db

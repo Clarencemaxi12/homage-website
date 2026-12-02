@@ -1,0 +1,97 @@
+# Homage Inclusive Services (HIS) – website project rules
+
+Claude Code reads this file at the start of every session. These rules apply to every task in this project.
+
+## Who I'm working with
+- The owner is new to web development but technically literate (MSc Cyber Security). Explain what you changed in plain English, briefly.
+- Work in small, clearly scoped steps. After each task: summarise the files changed and explain how to preview them.
+- Never delete or overwrite working files without explaining the consequence and asking first.
+- Do not run `git push`, deploy, or change Netlify/DNS settings unless explicitly asked.
+- British English throughout (organise, colour, programme, enquiry).
+
+## Technology
+- Astro, static output only (no SSR adapter). Plain CSS (no Tailwind, no UI frameworks). Minimal client-side JavaScript – only for the mobile menu, FAQ accordion (prefer native `<details>`) and form enhancements.
+- Hosted on Netlify (free plan). Enquiry forms use **Netlify Forms** (`data-netlify="true"`, honeypot field, hidden `form-name` input). No API keys, secrets or credentials in the code, ever.
+- Netlify free plan: 300 credits/month, each production deploy costs 15 credits. Don't suggest frequent deploys; preview locally with `npm run dev`.
+- Keep dependencies to the minimum. Ask before adding any npm package.
+
+## Project structure (keep it like this)
+- `src/data/site.ts` – the ONLY place for business details: company name, legal name, company number, phone, email, contact hours, area, domain, social links. Every page/component reads from here.
+- `src/components/` – Header, Footer, Button, ServiceCard, Steps, FAQ, CTA band, etc.
+- `src/layouts/BaseLayout.astro` – `<head>` (title, meta description, canonical, Open Graph), skip link, header, footer.
+- `src/pages/` – index, about, services, enquiries, work-with-us, contact, privacy, 404.
+- `src/styles/global.css` – design tokens as CSS custom properties + base styles.
+- `public/` – favicon, images, robots.txt.
+- `design-reference/` – approved homepage concept (desktop + mobile). Reference only; not part of the build.
+- `brand/` – original logo files.
+
+## Placeholders – IMPORTANT
+- Unconfirmed details are placeholders in `src/data/site.ts`, written in square brackets, e.g. `[PHONE]`, `[EMAIL]`, `[COMPANY NUMBER]`, `[CONTACT HOURS]`, `[X working days]`.
+- Render placeholders visibly (yellow highlight `.placeholder`) so they are easy to spot in preview.
+- A placeholder must NEVER produce a broken link (no `tel:[PHONE]`). If a value is still a placeholder, render it as text, not a link.
+- Until the legal entity is confirmed, use "Homage Inclusive Services" (without "Limited") in visible copy; legal name and company number come from `site.ts`.
+
+## Content and compliance rules (non-negotiable)
+- Audience: adults aged **18 and over**. Use "18+" consistently in copy, FAQs and meta descriptions.
+- Describe the current service as **community and social support, including one-to-one personal assistant (PA) support**. State clearly that HIS does **not** provide personal care.
+- Do NOT advertise: personal care, domiciliary care, nursing or clinical treatment.
+- Do NOT claim CQC registration or ratings.
+- Do NOT invent: testimonials, business partners, commissioner endorsements, prices, company registration details, statistics, awards.
+- Do NOT publish private addresses. Public location is "Wickford, Essex" only.
+- The **daytime learning programme**, practical work activities (sorting, counting, labelling, packing, assembling) and employer/community partnerships are **in development**: always labelled as such. No venue, timetable or start date.
+- Preparation for work: never promise jobs, qualifications, placements or paid work.
+- Honorie Anang (Founder and Managing Director): background as a registered nurse and service lead – exact wording to be confirmed. Never imply HIS provides nursing.
+- Testimonials section: build only when genuine testimonials are supplied.
+- Speak directly and respectfully to adults using the service ("What would you like to do?", "We can talk about what support would work for you."). Adults are active participants with choices – never childish tone or imagery.
+- Enquiry form fields ONLY: name, preferred contact details, enquiry type, short message. Include a note asking visitors not to send confidential medical information or care records.
+- Never show a "message sent" confirmation unless the form is actually connected and tested. No buttons or links that do nothing.
+- Photos: licensed stock only (Unsplash/Pexels), adults 18+, never presented as real staff or service users. Footer note: "Photos are illustrative and do not show people who use our services."
+
+## Business details (confirmed)
+- Trading name: Homage Inclusive Services (HIS)
+- Domain: homageinclusiveservices.co.uk
+- Based in Wickford, Essex; serving Wickford, Basildon, Billericay and nearby areas
+- Supports adults 18+ with learning disabilities, autistic adults and adults with other support needs, with a focus on young adults moving from school or college into adult life
+- Values: dignity, choice, inclusion, respect, recognising each person's strengths and interests
+
+## Services (exact scope)
+1. Community and social support – local activities, libraries, cafés, shopping, activities chosen by the person, social connections, confidence.
+2. One-to-one PA support – based on the person's interests, goals and routine: planning outings, practising familiar journeys, community activities, everyday skills. No personal care.
+3. Independent living skills – planning journeys, public transport, shopping lists, everyday spending, communicating choices, routines.
+4. Preparation for work and volunteering – interests and strengths, timekeeping, following instructions, working with others, practical tasks. (Planned activities and partnerships: in development.)
+5. Daytime learning programme – IN DEVELOPMENT.
+
+## Audiences and routes
+Adults; families and carers; social workers and referral professionals; schools and colleges (transition); local employers and community organisations. Each gets a clear route to the right enquiry.
+
+## Design system (approved concept: see design-reference/)
+Colours (WCAG-checked against white):
+- `--green-700: #01533F` primary (headings, buttons, header) – 9.1:1
+- `--green-900: #013B2D` footer background
+- `--mint-50: #EEF6F4` hero/CTA panels; `--grey-50: #F5F8F7` alternate sections; `--border: #DCE7E4`
+- `--turquoise: #27BFAC` DECORATIVE ONLY (icons, borders, step circles) – 2.3:1, never text on white
+- `--link: #13786C` links – 5.3:1
+- `--gold: #E5A801` accent only (borders, small highlights) – never text on white
+- `--placeholder-bg: #FDF3D6`, `--placeholder-text: #5C4300`
+- `--text: #1F2A2E`, `--text-muted: #3D4A4D`
+Typography: Lexend (headings, 600–700) and Nunito Sans (body, 400/600/700). Self-host via `@fontsource` packages or Google Fonts – ask which. Body 18px desktop / 17px mobile, line-height 1.6.
+Shapes: pill buttons (border-radius 999px), cards radius 16px, soft organic photo corners (e.g. 200px 24px 200px 24px on hero image). No gradients, no emoji, no cartoon illustrations, no unnecessary animation; respect `prefers-reduced-motion`.
+Header: icon-only logo (`brand/his-icon.png`) + text wordmark "Homage Inclusive / SERVICES". Primary header button "Talk to us about support".
+
+## Homepage (approved structure)
+1. Utility bar (green): area served + phone + email
+2. Header + nav: Home, About us, Our services, Enquiries & referrals, Work with us, Contact; CTA button
+3. Hero: H1 "Practical support for adult life, work and community." Primary button "Talk to us about support" → enquiries; secondary "Explore our services" → services
+4. "How can we help you today?" – 4 audience route cards
+5. Our services – 4 current service cards + "In development" daytime programme card
+6. "What happens after you get in touch" – 4 steps, full-width green band
+7. Meet our founder – Honorie Anang + values chips
+8. Common questions (FAQ) – accessible accordion
+9. CTA band
+10. Footer – links, contact, legal line (registered name, company number, England & Wales), privacy/cookies/accessibility links, photo disclaimer
+
+## Accessibility (WCAG 2.2 AA)
+Semantic HTML, one H1 per page, skip link, visible focus styles, keyboard-operable menu and accordions, `aria-expanded` on toggles, labelled form fields with clear error messages, alt text on meaningful images (empty alt on decorative), touch targets ≥ 44px, 4.5:1 text contrast, works at 320px wide and 200% zoom.
+
+## SEO and technical
+Unique `<title>` and meta description per page, canonical URLs on https://homageinclusiveservices.co.uk, Open Graph tags, `@astrojs/sitemap`, robots.txt, custom 404, favicon from `brand/his-icon.png`. Add `X-Robots-Tag: noindex` for Netlify preview/branch deploys until launch sign-off. No third-party trackers or cookies unless agreed (then add a consent banner).

@@ -1,0 +1,93 @@
+/**
+ * Homage Inclusive Services – business details.
+ *
+ * This is the ONLY place business details live. Every page and component
+ * reads from here, so a change made here updates the whole site.
+ *
+ * Unconfirmed values are written as square-bracket placeholders, e.g. '[PHONE]'.
+ * Placeholders are shown with a yellow highlight in the site and are never
+ * turned into links. To confirm a value, replace the placeholder with the
+ * real text, e.g. phone: '01268 000000'.
+ */
+
+export const site = {
+  /** Trading name – use this in visible copy (no "Limited" until confirmed). */
+  name: 'Homage Inclusive Services',
+  shortName: 'HIS',
+  /** Wordmark shown in the header: two lines. */
+  wordmark: { line1: 'Homage Inclusive', line2: 'Services' },
+
+  /** Legal details – shown in the footer legal line only. */
+  legalName: '[REGISTERED COMPANY NAME]',
+  companyNumber: '[COMPANY NUMBER]',
+  registeredIn: 'England and Wales',
+
+  /** Contact details */
+  phone: '[PHONE]',
+  email: '[EMAIL]',
+  contactHours: '[CONTACT HOURS]',
+  /** How quickly we reply to enquiries, e.g. '2 working days'. */
+  responseTime: '[X working days]',
+
+  /** Location – public location only. Never add a private address. */
+  location: 'Wickford, Essex',
+  areasServed: ['Wickford', 'Basildon', 'Billericay'],
+  areaSummary: 'Wickford, Basildon, Billericay and nearby areas',
+
+  /** Who we support */
+  audience: 'adults aged 18+',
+
+  /** Web */
+  domain: 'homageinclusiveservices.co.uk',
+  url: 'https://homageinclusiveservices.co.uk',
+
+  /**
+   * Social media links. Leave the list empty until real accounts exist –
+   * nothing is shown while it is empty.
+   * Example: { label: 'Facebook', url: 'https://www.facebook.com/...' }
+   */
+  social: [] as { label: string; url: string }[],
+
+  /** Founder – wording of professional background still to be confirmed. */
+  founder: {
+    name: 'Honorie Anang',
+    role: 'Founder and Managing Director',
+    yearsExperience: '[X years’]',
+    background: '[registered nurse – wording to confirm]',
+  },
+
+  values: ['Dignity', 'Choice', 'Inclusion', 'Respect', 'Your strengths'],
+
+  photoDisclaimer: 'Photos are illustrative and do not show people who use our services.',
+} as const;
+
+/* ------------------------------------------------------------------ */
+/* Placeholder helpers                                                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * True if the value is missing or still contains a [SQUARE BRACKET] placeholder.
+ * Components use this to decide whether to show a highlighted placeholder
+ * or a real link.
+ */
+export function isPlaceholder(value: string | null | undefined): boolean {
+  if (value == null || value.trim() === '') return true;
+  return /\[[^\]]*\]/.test(value);
+}
+
+/**
+ * A `tel:` link for the phone number, or `null` if the number is still a
+ * placeholder. Converts a UK number such as "01268 123 456" to "+441268123456".
+ */
+export function phoneHref(phone: string = site.phone): string | null {
+  if (isPlaceholder(phone)) return null;
+  let digits = phone.replace(/[^\d+]/g, '');
+  if (digits.startsWith('0')) digits = '+44' + digits.slice(1);
+  return `tel:${digits}`;
+}
+
+/** A `mailto:` link for the email address, or `null` if it is still a placeholder. */
+export function emailHref(email: string = site.email): string | null {
+  if (isPlaceholder(email)) return null;
+  return `mailto:${email.trim()}`;
+}

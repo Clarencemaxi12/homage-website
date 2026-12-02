@@ -1,0 +1,35 @@
+---
+/**
+ * Shows a business detail from site.ts.
+ * - Still a [PLACEHOLDER]?  -> yellow highlighted text, never a link.
+ * - Real value with href?   -> a link.
+ * - Real value, no href     -> plain text.
+ *
+ * Usage: <SiteValue value={site.phone} href={phoneHref()} />
+ */
+import { isPlaceholder } from '../data/site';
+
+interface Props {
+  value: string;
+  href?: string | null;
+  class?: string;
+  /** Extra text for screen readers on links, e.g. "Call us on" */
+  linkLabel?: string;
+}
+
+const { value, href, class: className, linkLabel } = Astro.props;
+const placeholder = isPlaceholder(value);
+---
+
+{
+  placeholder ? (
+    <span class="placeholder">{value}</span>
+  ) : href ? (
+    <a href={href} class={className}>
+      {linkLabel && <span class="visually-hidden">{linkLabel} </span>}
+      {value}
+    </a>
+  ) : (
+    <span class={className}>{value}</span>
+  )
+}
