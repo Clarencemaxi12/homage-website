@@ -200,6 +200,13 @@ ol[role='list'] {
   max-width: 40rem;
 }
 
+/* Dashed panel for anything that is in development */
+.in-development {
+  background: #f7f9f8;
+  border: 2px dashed #9fcfc6;
+  border-radius: var(--radius-card);
+}
+
 /* "In development" label */
 .badge {
   display: inline-block;

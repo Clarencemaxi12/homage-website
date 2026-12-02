@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ServiceSection from '../components/ServiceSection.astro';
+import Checklist from '../components/Checklist.astro';
+import CTABand from '../components/CTABand.astro';
+import { services } from '../data/services';
+import { site } from '../data/site';
+
+const areas = site.areasServed;
+const areaList = `${areas.slice(0, -1).join(', ')}, ${areas[areas.length - 1]} or nearby`;
+
+const rightForMe = [
+  { text: 'You are aged 18 or over' },
+  { text: `You live in ${areaList}` },
+  { text: 'You would like support with confidence, independence, your community or getting ready for work' },
+];
+---
+
+<BaseLayout
+  title="Our services | Adults 18+ in Wickford, Essex"
+  description="Community and social support, one-to-one PA support, independent living skills and preparation for work for adults aged 18+ in Wickford, Essex. We do not provide personal care."
+>
+  <PageIntro title="Our services" eyebrow="What we offer">
+    <p>
+      Practical support to help you build confidence, learn new skills and take part in your community – at your own
+      pace.
+    </p>
+    <p class="scope">
+      We provide community and social support, including one-to-one personal assistant (PA) support. We do not provide
+      personal care.
+    </p>
+    <nav class="jump" aria-labelledby="jump-heading">
+      <h2 id="jump-heading" class="jump__heading">On this page</h2>
+      <ul role="list" class="jump__list">
+        {
+          services.map((service) => (
+            <li>
+              <a href={`#${service.id}`}>
+                {service.title}
+                {service.status === 'in-development' && <span class="visually-hidden"> (in development)</span>}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </PageIntro>
+
+  {services.map((service, index) => <ServiceSection service={service} alt={index % 2 === 1} reverse={index % 2 === 1} />)}
+
+  <!-- Is this right for me? -->
+  <section class="section section--alt" aria-labelledby="right-heading">
+    <div class="container">
+      <div class="right-for-me">
+        <h2 id="right-heading">Is this right for me?</h2>
+        <p>Our support could be a good fit if:</p>
+        <Checklist items={rightForMe} variant="do" />
+        <p class="right-for-me__focus">
+          We have a particular focus on young adults leaving school or college who would like more time and support to
+          explore work, volunteering and independence.
+        </p>
+        <p class="right-for-me__unsure">
+          Not sure? <a href="/enquiries/">Get in touch</a> and we can talk it through.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  .scope {
+    padding: 0.875rem 1.125rem;
+    background: var(--white);
+    border-left: 5px solid var(--green-700);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--green-700);
+    font-weight: 700;
+  }
+
+  .jump {
+    margin-top: 1.5rem;
+  }
+
+  .jump__heading {
+    margin: 0 0 0.625rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .jump__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .jump__list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    color: var(--green-700);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .jump__list a:hover {
+    border-color: var(--green-700);
+  }
+
+  .right-for-me {
+    max-width: 48rem;
+    padding: 1.75rem 1.5rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--turquoise);
+    border-radius: var(--radius-card);
+  }
+
+  .right-for-me__focus {
+    margin: 1.5rem 0 1rem;
+  }
+
+  .right-for-me__unsure {
+    margin: 0;
+  }
+
+  @media (min-width: 48em) {
+    .right-for-me {
+      padding: 2.5rem;
+    }
+  }
+</style>

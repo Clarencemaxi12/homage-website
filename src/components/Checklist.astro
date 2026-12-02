@@ -1,0 +1,77 @@
+---
+/**
+ * List with a tick (variant="do") or cross (variant="dont") icon before each item.
+ * Icons are decorative – the surrounding heading gives the meaning.
+ * <Checklist items={[{ text: 'Personal care' }]} variant="dont" />
+ */
+interface Item {
+  text: string;
+  href?: string;
+}
+
+interface Props {
+  items: Item[];
+  variant?: 'do' | 'dont';
+  class?: string;
+}
+
+const { items, variant = 'do', class: className } = Astro.props;
+---
+
+<ul role="list" class:list={['checklist', `checklist--${variant}`, className]}>
+  {
+    items.map((item) => (
+      <li>
+        {variant === 'do' ? (
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.5l4.5 4.5L19 7.5" />
+          </svg>
+        ) : (
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+            <path d="M7 7l10 10M17 7L7 17" />
+          </svg>
+        )}
+        {item.href ? <a href={item.href}>{item.text}</a> : <span>{item.text}</span>}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-weight: 600;
+  }
+
+  svg {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    padding: 4px;
+    border-radius: 50%;
+  }
+
+  .checklist--do svg {
+    background: var(--turquoise);
+    color: #01331f;
+  }
+
+  .checklist--dont svg {
+    background: var(--grey-50);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  a,
+  span {
+    padding-top: 0.125rem;
+  }
+</style>

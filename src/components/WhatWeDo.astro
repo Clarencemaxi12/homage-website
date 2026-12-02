@@ -3,12 +3,19 @@
  * "What we do and don't do" – two friendly lists, plus the in-development note.
  * The "do" list comes from services.ts so it always matches the services shown elsewhere.
  */
+import Checklist from './Checklist.astro';
 import { services } from '../data/services';
 
-const current = services.filter((s) => s.status === 'current');
+const doItems = services
+  .filter((s) => s.status === 'current')
+  .map((s) => ({ text: s.title, href: `/services/#${s.id}` }));
 const programme = services.find((s) => s.status === 'in-development');
 
-const dontDo = ['Personal care', 'Domiciliary (home) care', 'Nursing or clinical treatment'];
+const dontItems = [
+  { text: 'Personal care' },
+  { text: 'Domiciliary (home) care' },
+  { text: 'Nursing or clinical treatment' },
+];
 ---
 
 <section class="section what-we-do" aria-labelledby="what-we-do-heading">
@@ -19,45 +26,24 @@ const dontDo = ['Personal care', 'Domiciliary (home) care', 'Nursing or clinical
     <div class="what-we-do__grid">
       <div class="panel panel--do">
         <h3>What we do</h3>
-        <ul role="list" class="checklist">
-          {
-            current.map((service) => (
-              <li>
-                <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" />
-                </svg>
-                <a href={`/services/#${service.id}`}>{service.title}</a>
-              </li>
-            ))
-          }
-        </ul>
+        <Checklist items={doItems} variant="do" />
       </div>
 
       <div class="panel panel--dont">
         <h3>What we don’t do</h3>
-        <ul role="list" class="checklist">
-          {
-            dontDo.map((item) => (
-              <li>
-                <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
-                  <path d="M7 7l10 10M17 7L7 17" />
-                </svg>
-                <span>{item}</span>
-              </li>
-            ))
-          }
-        </ul>
+        <Checklist items={dontItems} variant="dont" />
         <p class="panel__note">If you need help with personal care, this would need to come from a different service.</p>
       </div>
     </div>
 
     {
       programme && (
-        <div class="dev-note">
+        <div class="dev-note in-development">
           <p class="badge">In development</p>
           <p>
             <strong>{programme.title}:</strong> we are developing a programme combining practical learning, social
-            activities and preparation for work. The venue, timetable and start date are not confirmed yet.
+            activities and preparation for work. The venue, timetable and start date are not confirmed yet.{' '}
+            <a href={`/services/#${programme.id}`}>Read more about the programme</a>
           </p>
         </div>
       )
@@ -94,43 +80,6 @@ const dontDo = ['Personal care', 'Domiciliary (home) care', 'Nursing or clinical
     margin-bottom: 1rem;
   }
 
-  .checklist {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .checklist li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    font-weight: 600;
-  }
-
-  .checklist svg {
-    flex-shrink: 0;
-    width: 28px;
-    height: 28px;
-    padding: 4px;
-    border-radius: 50%;
-  }
-
-  .panel--do svg {
-    background: var(--turquoise);
-    color: #01331f;
-  }
-
-  .panel--dont svg {
-    background: var(--grey-50);
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-  }
-
-  .checklist a,
-  .checklist span {
-    padding-top: 0.125rem;
-  }
-
   .panel__note {
     margin: 1.25rem 0 0;
     font-size: 1rem;
@@ -140,9 +89,6 @@ const dontDo = ['Personal care', 'Domiciliary (home) care', 'Nursing or clinical
   .dev-note {
     margin-top: 1rem;
     padding: 1.25rem 1.5rem;
-    background: #f7f9f8;
-    border: 2px dashed #9fcfc6;
-    border-radius: var(--radius-card);
   }
 
   .dev-note p:last-child {
