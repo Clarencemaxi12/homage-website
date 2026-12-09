@@ -39,7 +39,7 @@ const headingId = `${service.id}-heading`;
         {
           service.includes && (
             <>
-              <h3>What this can include</h3>
+              <h3>{service.includesHeading ?? 'What this can include'}</h3>
               <ul class="includes">
                 {service.includes.map((item) => (
                   <li>{item}</li>

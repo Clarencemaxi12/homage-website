@@ -21,7 +21,7 @@ Claude Code reads this file at the start of every session. These rules apply to 
 - `src/data/site.ts` – the ONLY place for business details: company name, legal name, company number, phone, email, contact hours, area, domain, social links. Every page/component reads from here.
 - `src/components/` – Header, Footer, Button, ServiceCard, Steps, FAQ, CTA band, etc.
 - `src/layouts/BaseLayout.astro` – `<head>` (title, meta description, canonical, Open Graph), skip link, header, footer.
-- `src/pages/` – index, about, services, enquiries, work-with-us, contact, privacy (includes a Cookies section at `/privacy/#cookies`), accessibility (accessibility statement), 404.
+- `src/pages/` – index, about, services, enquiries, work-with-us, contact, privacy (includes a Cookies section at `/privacy/#cookies`), accessibility (accessibility statement), complaints-and-safeguarding (linked from the footer and Contact page), 404.
 - `src/styles/global.css` – design tokens as CSS custom properties + base styles.
 - `public/` – favicon, images, robots.txt.
 - `design-reference/` – approved homepage concept (desktop + mobile). Reference only; not part of the build.
@@ -31,18 +31,21 @@ Claude Code reads this file at the start of every session. These rules apply to 
 - Unconfirmed details are placeholders in `src/data/site.ts`, written in square brackets, e.g. `[PHONE]`, `[EMAIL]`, `[COMPANY NUMBER]`, `[CONTACT HOURS]`, `[X working days]`.
 - Render placeholders visibly (yellow highlight `.placeholder`) so they are easy to spot in preview.
 - A placeholder must NEVER produce a broken link (no `tel:[PHONE]`). If a value is still a placeholder, render it as text, not a link.
+- Pre-launch (December 2026) – still to confirm: email, enquiry reply time, privacy notice details (ICO number, who has access, email provider, retention period, date), accessibility "last reviewed" date, founder photo. `scripts/launch-check.ps1` lists every one that remains.
 - Use the trading name "Homage Inclusive Services" in visible copy. The legal name, company number, place of registration and registered office come from `site.ts` and appear only in the legal details (see "Business details").
 
 ## Content and compliance rules (non-negotiable)
 - Audience: adults aged **18 and over**. Use "18+" consistently in copy, FAQs and meta descriptions.
-- Describe the current service as **community and social support, including one-to-one personal assistant (PA) support**. State clearly that HIS does **not** provide personal care.
-- Do NOT advertise: personal care, domiciliary care, nursing or clinical treatment.
+- Describe the current (non-regulated) services as **independent living support, community enabling (1:1 or 2:1), health support and preparation for work and volunteering** (see "Services (exact scope)"). State clearly that HIS does **not** provide personal care.
+- **Regulated care / CQC (from the Statement of Purpose, December 2026):** HIS plans to apply to the CQC to provide personal care (domiciliary care) but has **NOT applied yet**. Do NOT list personal care as a service, do NOT describe HIS as a "domiciliary care agency", and never imply CQC registration or ratings. About and Our services must show this exact line (`site.cqcStatement`): "We plan to apply to the Care Quality Commission (CQC) to provide personal care at home. We do not provide personal care at present." Change it only when the owner confirms the position has changed.
+- Do NOT advertise: personal care, domiciliary care, nursing care, clinical procedures or treatment, accommodation, services for under-18s.
 - Do NOT claim CQC registration or ratings.
 - Do NOT invent: testimonials, business partners, commissioner endorsements, prices, company registration details, statistics, awards.
 - Do NOT publish private addresses. Public location is "Wickford, Essex" only. The only exception is the registered office, which appears in the legal details only (see "Business details").
-- The **daytime learning programme**, practical work activities (sorting, counting, labelling, packing, assembling) and employer/community partnerships are **in development**: always labelled as such. No venue, timetable or start date.
-- Preparation for work: never promise jobs, qualifications, placements or paid work.
-- Honorie Anang (Founder and Managing Director): background as a registered nurse and service lead – exact wording to be confirmed. Never imply HIS provides nursing.
+- The **post-college vocational training and supported employment hub** (formerly "daytime learning programme"), practical work activities (sorting, counting, labelling, packing, assembling) and employer/community partnerships are **in development**: always labelled as such. No venue, timetable or start date.
+- Preparation for work and the hub: never promise jobs, qualifications, placements or paid work.
+- Honorie Anang (Founder and Director): Registered General Nurse, 23-year NHS nursing career, qualifications and training as set out in `site.founder` (confirmed from the SOP). She is a parent of a young adult with additional needs – never name a diagnosis. Never imply HIS provides nursing. Name no other people on the site for now.
+- Funding: Essex County Council, the NHS (including Personal Health Budgets), Direct Payments, or privately. Charges explained in writing before support starts. Never publish prices.
 - Testimonials section: build only when genuine testimonials are supplied.
 - Speak directly and respectfully to adults using the service ("What would you like to do?", "We can talk about what support would work for you."). Adults are active participants with choices – never childish tone or imagery.
 - Enquiry form fields ONLY: name, preferred contact details, enquiry type, short message. Include a note asking visitors not to send confidential medical information or care records.
@@ -56,16 +59,22 @@ Claude Code reads this file at the start of every session. These rules apply to 
 - Registered office: 44 Waverley Crescent, Wickford, SS11 7LW
 - Where legal details appear: the legal name, company number, place of registration and registered office are shown ONLY in the footer legal line and the Contact page "Business details" (labelled "Registered office"). The privacy policy uses the legal name and company number (no address). Everywhere else use "Homage Inclusive Services" and "Based in Wickford, Essex". Never put the registered office in headings, maps, structured data or contact cards.
 - Domain: homageinclusiveservices.co.uk
-- Based in Wickford, Essex; serving Wickford, Basildon, Billericay and nearby areas
+- Phone (main – header, CTAs, footer): 07977 710009. Mobile (Contact page only): 07944 877011. Both are real `tel:` links.
+- Office hours: Monday to Friday, 9am to 5pm
+- Email: NOT confirmed – stays the `[EMAIL]` placeholder (highlighted text, never a `mailto:` link)
+- Based in Wickford, Essex; serving Wickford, Basildon, Billericay and surrounding areas of South Essex
 - Supports adults 18+ with learning disabilities, autistic adults and adults with other support needs, with a focus on young adults moving from school or college into adult life
-- Values: dignity, choice, inclusion, respect, recognising each person's strengths and interests
+- Values (SOP): Respect and dignity; Choice and control; Inclusion; Safety without unnecessary restriction; Openness and honesty
+- Complaints (SOP): tell us; formal complaint acknowledged within 2 working days, update within 10, full written response within 20; Director review within 20 working days; then the Local Government and Social Care Ombudsman. Raising a concern never affects support.
 
-## Services (exact scope)
-1. Community and social support – local activities, libraries, cafés, shopping, activities chosen by the person, social connections, confidence.
-2. One-to-one PA support – based on the person's interests, goals and routine: planning outings, practising familiar journeys, community activities, everyday skills. No personal care.
-3. Independent living skills – planning journeys, public transport, shopping lists, everyday spending, communicating choices, routines.
+## Services (exact scope – from the Statement of Purpose)
+1. Independent living support – cooking, shopping, budgeting, laundry, household routines, learning new skills. No personal care.
+2. Community enabling, 1:1 or 2:1 – clubs, leisure, gyms, volunteering, college, social activities, travel training.
+3. Health support – help to attend appointments and use health action plans, hospital passports and annual health checks. No nursing care or clinical procedures.
 4. Preparation for work and volunteering – interests and strengths, timekeeping, following instructions, working with others, practical tasks. (Planned activities and partnerships: in development.)
-5. Daytime learning programme – IN DEVELOPMENT.
+5. Post-college vocational training and supported employment hub – IN DEVELOPMENT: practical workshop and enterprise skills, employability coaching, in-work job coaching.
+- What we do not provide: personal care (see the CQC rule), nursing care or clinical procedures, accommodation, services for under-18s.
+- How we work: assessment and a written support plan agreed with the person; small, consistent teams; communication that works for each person, including easy read, pictures and Makaton; plans reviewed at 6 weeks, 6 months and at least yearly.
 
 ## Audiences and routes
 Adults; families and carers; social workers and referral professionals; schools and colleges (transition); local employers and community organisations. Each gets a clear route to the right enquiry.
@@ -89,7 +98,7 @@ Header: icon-only logo (`brand/his-icon.png`) + text wordmark "Homage Inclusive 
 2. Header + nav: Home, About us, Our services, Enquiries & referrals, Work with us, Contact; CTA button
 3. Hero: H1 "Practical support for adult life, work and community." Primary button "Talk to us about support" → enquiries; secondary "Explore our services" → services
 4. "How can we help you today?" – 4 audience route cards
-5. Our services – 4 current service cards + "In development" daytime programme card
+5. Our services – 4 current service cards + "In development" vocational training and supported employment hub card
 6. "What happens after you get in touch" – 4 steps, full-width green band
 7. Meet our founder – Honorie Anang + values chips
 8. Common questions (FAQ) – accessible accordion

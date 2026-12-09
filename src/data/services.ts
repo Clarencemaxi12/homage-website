@@ -1,9 +1,13 @@
 /**
  * Services – used on the homepage, About page and Services page.
- * Scope must stay exactly as described in CLAUDE.md ("Services (exact scope)").
- * Lists use only the examples given in CLAUDE.md – don't add new activities here
+ * Scope must stay exactly as described in CLAUDE.md ("Services (exact scope)"),
+ * which follows the Statement of Purpose (December 2026).
+ * Lists use only the examples given there – don't add new activities here
  * without checking them against the brief.
  * `id` is the section anchor on the Services page, e.g. /services/#community
+ *
+ * Photo slots keep their original names (see src/data/photos.ts for where
+ * each one is used now).
  */
 
 import type { PhotoSlotId } from './photos';
@@ -24,9 +28,11 @@ export interface Service {
   /* ----- Services page ----- */
   /** Opening paragraph. */
   intro: string;
+  /** Heading for the `includes` list. Default: "What this can include". */
+  includesHeading?: string;
   /** "What this can include" list. */
   includes?: string[];
-  /** Short scope statement shown prominently, e.g. "We do not provide personal care." */
+  /** Short scope statement shown prominently, e.g. "This does not include personal care." */
   scopeNote?: string;
   /** A clearly labelled "In development" sub-panel inside a current service. */
   developing?: {
@@ -43,60 +49,62 @@ export interface Service {
 
 export const services: Service[] = [
   {
+    id: 'independent-living',
+    title: 'Independent living support',
+    summary: 'Cooking, shopping, budgeting, laundry and household routines – and learning new skills at your own pace.',
+    shortSummary: 'Cooking, shopping, budgeting and everyday routines.',
+    photo: 'service-pa-support',
+    status: 'current',
+    intro:
+      'Practical support with everyday life at home, learned and practised at your own pace, so you can do more of the things you want to do for yourself.',
+    scopeNote: 'This is support with everyday skills. It does not include personal care.',
+    includes: [
+      'Cooking',
+      'Shopping',
+      'Budgeting',
+      'Laundry',
+      'Household routines',
+      'Learning new skills',
+    ],
+    prompt: 'Is there something you would like to learn to do for yourself?',
+  },
+  {
     id: 'community',
-    title: 'Community and social support',
-    summary: 'Visit libraries, cafés and shops, join activities you choose and build friendships.',
-    shortSummary: 'Libraries, cafés, shopping and activities you choose.',
+    title: 'Community enabling',
+    summary: 'One-to-one or two-to-one support to go to clubs, leisure, the gym, college, volunteering and social activities.',
+    shortSummary: 'Clubs, leisure, college and travel training, 1:1 or 2:1.',
     photo: 'service-community',
     status: 'current',
     intro:
-      'Getting out into your local area, doing things you enjoy and spending time with other people. We support you to take part in community life in the way you choose.',
+      'Support to get out into your community, do things you enjoy and spend time with other people. Support can be one to one (1:1) or with two workers (2:1), depending on what you need.',
     includes: [
-      'Taking part in local activities',
-      'Visiting libraries and cafés',
-      'Going shopping',
-      'Activities you choose, based on what you enjoy',
-      'Making social connections',
-      'Building your confidence',
+      'Clubs',
+      'Leisure activities',
+      'Going to the gym',
+      'Volunteering',
+      'Going to college',
+      'Social activities',
+      'Travel training',
     ],
     prompt: 'What would you like to do in your community?',
   },
   {
-    id: 'pa-support',
-    title: 'One-to-one PA support',
-    summary: 'Individual support based on your interests, goals and preferred routine. We do not provide personal care.',
-    shortSummary: 'Built around your interests, goals and routine.',
-    photo: 'service-pa-support',
+    id: 'health-support',
+    title: 'Health support',
+    summary: 'Help to get to health appointments and to use your health action plan, hospital passport and annual health check.',
+    shortSummary: 'Appointments, health action plans and hospital passports.',
+    photo: 'service-health-support',
     status: 'current',
     intro:
-      'Support from a personal assistant (PA), one to one. It is based on your interests, your goals and your routine – so it looks different for each person.',
-    scopeNote: 'We do not provide personal care.',
+      'Support to look after your health in the way you choose – getting to appointments and using the plans and documents that help health services understand you.',
+    scopeNote: 'We support you to attend appointments. We do not provide nursing care or clinical procedures.',
     includes: [
-      'Planning outings',
-      'Practising familiar journeys',
-      'Taking part in community activities',
-      'Practising everyday skills',
+      'Getting to and from health appointments',
+      'Using your health action plan',
+      'Using your hospital passport',
+      'Getting ready for your annual health check',
     ],
-    prompt: 'What would you like your one-to-one support to help with?',
-  },
-  {
-    id: 'independent-living',
-    title: 'Independent living skills',
-    summary: 'Plan journeys, use public transport, shop, manage everyday spending and build routines.',
-    shortSummary: 'Journeys, transport, shopping and everyday spending.',
-    photo: 'service-independent-living',
-    status: 'current',
-    intro:
-      'Practical skills for everyday life, learned and practised at your own pace, so you can do more of the things you want to do for yourself.',
-    includes: [
-      'Planning journeys',
-      'Using public transport',
-      'Writing shopping lists',
-      'Managing everyday spending',
-      'Communicating your choices',
-      'Building routines that work for you',
-    ],
-    prompt: 'Is there something you would like to learn to do for yourself?',
+    prompt: 'Would you like support with health appointments?',
   },
   {
     id: 'work-preparation',
@@ -126,16 +134,51 @@ export const services: Service[] = [
     prompt: 'Interested in getting ready for work or volunteering?',
   },
   {
-    id: 'daytime-programme',
-    title: 'Daytime learning programme',
+    id: 'vocational-hub',
+    title: 'Post-college vocational training and supported employment hub',
     summary:
-      'A planned programme combining practical learning, social activities and preparation for work. The venue, timetable and start date are not confirmed yet.',
-    shortSummary: 'Venue, timetable and start date not yet confirmed.',
+      'A planned hub for young adults leaving college: practical workshop and enterprise skills, employability coaching and in-work job coaching. Not open yet.',
+    shortSummary: 'Workshop skills and job coaching. Not open yet.',
     photo: 'service-daytime-programme',
     status: 'in-development',
     intro:
-      'We are developing a daytime programme combining practical learning, social activities and preparation for work.',
-    caveat: 'The venue, timetable and start date are not confirmed yet.',
+      'We are developing a hub for young adults leaving college, to support them towards work, volunteering or an active, independent life.',
+    includesHeading: 'What we are planning',
+    includes: [
+      'Practical workshop and enterprise skills',
+      'Employability coaching',
+      'In-work job coaching',
+    ],
+    caveat:
+      'The venue, timetable and start date are not confirmed yet. We cannot promise jobs, qualifications, placements or paid work.',
     prompt: 'Would you like to hear more as plans develop?',
+  },
+];
+
+/** "What we do not provide" – Services page and About page. Shown with site.cqcStatement. */
+export const notProvided: string[] = [
+  'Personal care',
+  'Nursing care or clinical procedures',
+  'Accommodation',
+  'Services for people under 18',
+];
+
+/** "How we work" – Services page. */
+export const howWeWork: { title: string; text: string }[] = [
+  {
+    title: 'A plan agreed with you',
+    text: 'We start with an assessment – a conversation about you, what you would like to do and the support you need. Together we write a support plan that you agree with.',
+  },
+  {
+    title: 'People you know',
+    text: 'You are supported by a small, consistent team, so you get to know the people who support you.',
+  },
+  {
+    title: 'Communication that works for you',
+    text: 'We communicate in the way that works best for you, including easy read, pictures and Makaton.',
+  },
+  {
+    title: 'Regular reviews',
+    text: 'We review your plan with you after 6 weeks, after 6 months and at least once a year.',
   },
 ];

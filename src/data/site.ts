@@ -11,7 +11,15 @@
  *
  * LAUNCH CHECKLIST (before connecting the real domain / going live):
  *  1. Replace every [PLACEHOLDER] in this file and in src/pages/privacy.astro,
- *     and add the photos (src/data/photos.ts + src/assets/photos/CREDITS.md).
+ *     and add the founder photo (src/data/photos.ts + src/assets/photos/CREDITS.md).
+ *     Still to confirm (December 2026): email, reply time (responseTime),
+ *     privacy notice details, accessibility "last reviewed" date, founder photo.
+ *     Confirmed from the Statement of Purpose (December 2026): phone, mobile,
+ *     office hours, area, founder background, values, funding routes,
+ *     complaints procedure.
+ *  CQC: we plan to apply to the CQC to provide personal care but have NOT
+ *     applied. Do not list personal care as a service or imply registration.
+ *     Update cqcStatement only when the position actually changes.
  *  2. Run scripts/check.ps1 and scripts/launch-check.ps1 – both must pass.
  *  3. Test the enquiry form on a Netlify deploy (a real submission arrives).
  *  4. In Netlify, set SITE_INDEXABLE=true for the Production context ONLY.
@@ -40,9 +48,13 @@ export const site = {
   registeredOffice: '44 Waverley Crescent, Wickford, SS11 7LW',
 
   /** Contact details */
-  phone: '[PHONE]',
+  /** Main number: header, CTAs, footer and every contact list. */
+  phone: '07977 710009',
+  /** Second number: shown on the Contact page only. */
+  mobile: '07944 877011',
+  /** Not confirmed yet – stays a highlighted placeholder, never a mailto: link. */
   email: '[EMAIL]',
-  contactHours: '[CONTACT HOURS]',
+  contactHours: 'Monday to Friday, 9am to 5pm',
   /** How quickly we reply to enquiries, e.g. '2 working days'. */
   responseTime: '[X working days]',
 
@@ -56,7 +68,7 @@ export const site = {
   /** Location – public location only. Never add a private address. */
   location: 'Wickford, Essex',
   areasServed: ['Wickford', 'Basildon', 'Billericay'],
-  areaSummary: 'Wickford, Basildon, Billericay and nearby areas',
+  areaSummary: 'Wickford, Basildon, Billericay and surrounding areas of South Essex',
 
   /** Who we support */
   audience: 'adults aged 18+',
@@ -72,28 +84,87 @@ export const site = {
    */
   social: [] as { label: string; url: string }[],
 
-  /** Founder – wording of professional background still to be confirmed. */
+  /**
+   * Founder (confirmed from the Statement of Purpose, December 2026).
+   * Homepage shows `summary`; the About page shows everything.
+   * Never imply that HIS provides nursing. Do not name a diagnosis for her
+   * family member, and do not name any other people for now.
+   */
   founder: {
     name: 'Honorie Anang',
-    role: 'Founder and Managing Director',
-    yearsExperience: '[X years’]',
-    background: '[registered nurse – wording to confirm]',
+    role: 'Founder and Director',
+    summary:
+      'Honorie is a Registered General Nurse with a 23-year nursing career in the NHS, including caring for people in their own homes as a district nurse. She is also a parent of a young adult with additional needs.',
+    career: [
+      { years: '2003 to 2008', role: 'Registered Nurse, Stroke Unit, Broomfield Hospital' },
+      {
+        years: '2008 to 2010',
+        role: 'District and Community Nurse, South West Essex NHS Trust – caring for people in their own homes',
+      },
+      {
+        years: '2010 to 2024',
+        role: 'Respiratory and Pulmonary Rehabilitation Nurse, North East London NHS Foundation Trust',
+      },
+    ],
+    privatePractice:
+      'For about 13 years, Honorie also ran a private community rehabilitation and maintenance programme.',
+    qualifications: [
+      'Diploma in Nursing',
+      'BSc in Stroke Management and Rehabilitation',
+      'Level 6 in Management of Respiratory Conditions, COPD and Long-term Conditions',
+      'Level 4 in Exercise Training in Respiratory Conditions',
+      'Mentorship in Nursing',
+    ],
+    recentTraining: [
+      'Safeguarding',
+      'Deprivation of Liberty Safeguards',
+      'Autism awareness',
+      'Epilepsy awareness',
+      'Positive Behaviour Support',
+    ],
+    family: 'Honorie is also a parent of a young adult with additional needs.',
   },
 
-  /** Our values – short name (used for chips) and one plain-English sentence. */
+  /**
+   * Our values (from the Statement of Purpose) – short name (used for chips)
+   * and one plain-English sentence.
+   */
   values: [
-    { name: 'Dignity', description: 'We treat every person as an adult, with care, privacy and dignity.' },
-    { name: 'Choice', description: 'You decide what you would like to do, and we support your choices.' },
-    { name: 'Inclusion', description: 'Everyone should be able to take part in their local community.' },
-    { name: 'Respect', description: 'We listen to you and respect your views and the way you like to live.' },
     {
-      name: 'Your strengths',
-      description: 'We recognise what you are good at and what interests you, and build on it.',
+      name: 'Respect and dignity',
+      description: 'You are the expert in your own life. We treat you as an equal, with respect and dignity.',
+    },
+    {
+      name: 'Choice and control',
+      description: 'You decide how, when and by whom you are supported.',
+    },
+    {
+      name: 'Inclusion',
+      description: 'We focus on what you can do, and support you to be part of your community.',
+    },
+    {
+      name: 'Safety without unnecessary restriction',
+      description:
+        'We help you stay safe in the least restrictive way, and support you to take positive risks and try new things.',
+    },
+    {
+      name: 'Openness and honesty',
+      description: 'We are open about what we do, honest when things go wrong, and we learn from our mistakes.',
     },
   ],
 
-  /** How support is paid for – not yet confirmed. Do not invent prices or funding routes. */
-  fundingInfo: '[HOW SUPPORT IS PAID FOR – to be confirmed]',
+  /** How support is paid for (confirmed). Never add prices. */
+  fundingInfo:
+    'Support may be funded by Essex County Council, the NHS (including Personal Health Budgets), Direct Payments, or privately by you or your family.',
+  fundingCharges: 'We will explain any charges in writing before your support starts.',
+
+  /**
+   * Regulated care. We plan to apply to the CQC but have NOT applied. Shown on
+   * About and Our services. Never list personal care as a service, never
+   * describe us as a domiciliary care agency, never imply CQC registration.
+   */
+  cqcStatement:
+    'We plan to apply to the Care Quality Commission (CQC) to provide personal care at home. We do not provide personal care at present.',
 
   photoDisclaimer: 'Photos are illustrative and do not show people who use our services.',
 

@@ -4,6 +4,7 @@
  * - Default: shows every detail; placeholders appear highlighted as text, never as links.
  * - confirmedOnly: shows only details that are confirmed (used when the enquiry
  *   form is switched off, so we never ask people to use a placeholder).
+ * - showMobile: also shows the second (mobile) number. Contact page only.
  */
 import SiteValue from './SiteValue.astro';
 import { site, phoneHref, emailHref, isPlaceholder } from '../data/site';
@@ -11,10 +12,16 @@ import { site, phoneHref, emailHref, isPlaceholder } from '../data/site';
 interface Props {
   heading?: string;
   confirmedOnly?: boolean;
+  showMobile?: boolean;
   class?: string;
 }
 
-const { heading = 'Other ways to get in touch', confirmedOnly = false, class: className } = Astro.props;
+const {
+  heading = 'Other ways to get in touch',
+  confirmedOnly = false,
+  showMobile = false,
+  class: className,
+} = Astro.props;
 
 const showPhone = !confirmedOnly || !isPlaceholder(site.phone);
 const showEmail = !confirmedOnly || !isPlaceholder(site.email);
@@ -37,6 +44,14 @@ const nothingConfirmed = confirmedOnly && !showPhone && !showEmail;
             </dd>
           </div>
         )}
+        {showMobile && (
+          <div>
+            <dt>Mobile</dt>
+            <dd>
+              <SiteValue value={site.mobile} href={phoneHref(site.mobile)} />
+            </dd>
+          </div>
+        )}
         {showEmail && (
           <div>
             <dt>Email</dt>
@@ -47,7 +62,7 @@ const nothingConfirmed = confirmedOnly && !showPhone && !showEmail;
         )}
         {showHours && (
           <div>
-            <dt>When you can contact us</dt>
+            <dt>Office hours</dt>
             <dd>
               <SiteValue value={site.contactHours} />
             </dd>

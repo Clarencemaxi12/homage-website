@@ -31,5 +31,6 @@ export const footerInformation: NavLink[] = [
   { label: 'Privacy policy', href: '/privacy/' },
   { label: 'Cookies', href: '/privacy/#cookies' },
   { label: 'Accessibility', href: '/accessibility/' },
+  { label: 'Complaints and safeguarding', href: '/complaints-and-safeguarding/' },
   { label: 'Common questions', href: '/#common-questions' },
 ];

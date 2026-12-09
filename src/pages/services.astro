@@ -4,32 +4,30 @@ import PageIntro from '../components/PageIntro.astro';
 import ServiceSection from '../components/ServiceSection.astro';
 import Checklist from '../components/Checklist.astro';
 import CTABand from '../components/CTABand.astro';
-import { services } from '../data/services';
+import { services, notProvided, howWeWork } from '../data/services';
 import { site } from '../data/site';
-
-const areas = site.areasServed;
-const areaList = `${areas.slice(0, -1).join(', ')}, ${areas[areas.length - 1]} or nearby`;
 
 const rightForMe = [
   { text: 'You are aged 18 or over' },
-  { text: `You live in ${areaList}` },
-  { text: 'You would like support with confidence, independence, your community or getting ready for work' },
+  { text: `You live in ${site.areaSummary}` },
+  {
+    text: 'You would like support with everyday skills, your community, your health appointments or getting ready for work',
+  },
 ];
+
+const dontItems = notProvided.map((text) => ({ text }));
 ---
 
 <BaseLayout
   title="Our services | Adults 18+ in Wickford, Essex"
-  description="Community and social support, one-to-one PA support, independent living skills and preparation for work for adults aged 18+ in Wickford, Essex. We do not provide personal care."
+  description="Independent living support, community enabling, health support and preparation for work for adults 18+ in Wickford and South Essex. We do not provide personal care."
 >
   <PageIntro title="Our services" eyebrow="What we offer">
     <p>
       Practical support to help you build confidence, learn new skills and take part in your community – at your own
       pace.
     </p>
-    <p class="scope">
-      We provide community and social support, including one-to-one personal assistant (PA) support. We do not provide
-      personal care.
-    </p>
+    <p class="scope">{site.cqcStatement}</p>
     <nav class="jump" aria-labelledby="jump-heading">
       <h2 id="jump-heading" class="jump__heading">On this page</h2>
       <ul role="list" class="jump__list">
@@ -43,11 +41,47 @@ const rightForMe = [
             </li>
           ))
         }
+        <li><a href="#not-provided">What we do not provide</a></li>
+        <li><a href="#how-we-work">How we work</a></li>
       </ul>
     </nav>
   </PageIntro>
 
   {services.map((service, index) => <ServiceSection service={service} alt={index % 2 === 1} reverse={index % 2 === 1} />)}
+
+  <!-- What we do not provide -->
+  <section id="not-provided" class="section section--alt anchor-section" aria-labelledby="not-provided-heading">
+    <div class="container">
+      <div class="not-provided">
+        <h2 id="not-provided-heading">What we do not provide</h2>
+        <p>We want you to know exactly what we can and cannot help with. We do not provide:</p>
+        <Checklist items={dontItems} variant="dont" />
+        <p class="not-provided__cqc">{site.cqcStatement}</p>
+        <p class="not-provided__note">
+          We support adults aged 18 and over. If you need personal care now, this would need to come from a different
+          service.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How we work -->
+  <section id="how-we-work" class="section anchor-section" aria-labelledby="how-heading">
+    <div class="container">
+      <h2 id="how-heading">How we work</h2>
+      <p class="lede">Your support is planned with you, and it changes as your life changes.</p>
+      <ul role="list" class="how__grid">
+        {
+          howWeWork.map((item) => (
+            <li class="how__card">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 
   <!-- Is this right for me? -->
   <section class="section section--alt" aria-labelledby="right-heading">
@@ -115,6 +149,57 @@ const rightForMe = [
     border-color: var(--green-700);
   }
 
+  .anchor-section {
+    scroll-margin-top: 1rem;
+  }
+
+  .not-provided {
+    max-width: 48rem;
+    padding: 1.75rem 1.5rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--gold);
+    border-radius: var(--radius-card);
+  }
+
+  .not-provided__cqc {
+    margin: 1.5rem 0 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--mint-50);
+    border-left: 5px solid var(--green-700);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--green-700);
+    font-weight: 700;
+  }
+
+  .not-provided__note {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .how__grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .how__card {
+    padding: 1.25rem 1.5rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--turquoise);
+    border-radius: var(--radius-card);
+  }
+
+  .how__card h3 {
+    margin: 0 0 0.375rem;
+  }
+
+  .how__card p {
+    margin: 0;
+    font-size: 1rem;
+  }
+
   .right-for-me {
     max-width: 48rem;
     padding: 1.75rem 1.5rem;
@@ -133,8 +218,20 @@ const rightForMe = [
   }
 
   @media (min-width: 48em) {
-    .right-for-me {
+    .right-for-me,
+    .not-provided {
       padding: 2.5rem;
+    }
+
+    .how__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .how__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 </style>

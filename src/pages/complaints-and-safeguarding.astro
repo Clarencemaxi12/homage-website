@@ -1,0 +1,182 @@
+---
+/**
+ * Compliments, comments and complaints + "If you're worried about an adult".
+ * Timescales and contacts come from the Statement of Purpose (December 2026).
+ * Linked from the footer ("Information") and the Contact page.
+ *
+ * Our own phone/email come from site.ts. The external organisations' numbers
+ * live here; check them at least once a year, as they can change.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import SiteValue from '../components/SiteValue.astro';
+import { site, phoneHref, emailHref } from '../data/site';
+
+const ombudsman = {
+  name: 'Local Government and Social Care Ombudsman',
+  phone: '0300 061 0614',
+  website: 'www.lgo.org.uk',
+  url: 'https://www.lgo.org.uk',
+};
+
+const essex = {
+  adultSocialCare: '0345 603 7630',
+  outOfHours: '0345 606 1212',
+  email: 'socialcaredirect@essex.gov.uk',
+};
+---
+
+<BaseLayout
+  title="Complaints and safeguarding"
+  description="How to give Homage Inclusive Services a compliment, comment or complaint, our timescales, and who to contact if you are worried about an adult in Essex."
+>
+  <PageIntro title="Complaints and safeguarding" eyebrow="Your views matter">
+    <p>We want to hear what you think about our support – good or bad. It helps us get things right.</p>
+    <p class="reassure">Raising a concern will never affect your support.</p>
+    <p>
+      <a href="#worried-about-an-adult" class="arrow-link">
+        Worried about an adult? Go straight to who to contact <span aria-hidden="true">↓</span>
+      </a>
+    </p>
+  </PageIntro>
+
+  <section class="section" aria-labelledby="complaints-heading">
+    <div class="container prose">
+      <h2 id="complaints-heading">Compliments, comments and complaints</h2>
+      <p>
+        You can contact us yourself, or someone can do it for you – for example a family member, carer, advocate or
+        professional.
+      </p>
+
+      <ol role="list" class="stages">
+        <li class="stage">
+          <h3><span class="stage__number">1</span> Tell us</h3>
+          <p>
+            Most worries can be sorted out quickly. Tell the person who supports you, or contact us directly:
+          </p>
+          <ul>
+            <li>Phone: <SiteValue value={site.phone} href={phoneHref()} /> ({site.contactHours})</li>
+            <li>Email: <SiteValue value={site.email} href={emailHref()} /></li>
+            <li><a href="/contact/" class="standalone-link">Send us a message using our contact form</a></li>
+          </ul>
+        </li>
+        <li class="stage">
+          <h3><span class="stage__number">2</span> Make a formal complaint</h3>
+          <p>If you are not happy with how we dealt with your concern, you can make a formal complaint. We will:</p>
+          <ul>
+            <li>let you know we have received it within <strong>2 working days</strong></li>
+            <li>give you an update within <strong>10 working days</strong></li>
+            <li>send you a full written response within <strong>20 working days</strong></li>
+          </ul>
+        </li>
+        <li class="stage">
+          <h3><span class="stage__number">3</span> Ask our Director to review it</h3>
+          <p>
+            If you are not happy with our response, you can ask our Director to review your complaint. We will reply within{' '}
+            <strong>20 working days</strong>.
+          </p>
+        </li>
+        <li class="stage">
+          <h3><span class="stage__number">4</span> Contact the Ombudsman</h3>
+          <p>
+            If you are still not happy, you can contact the {ombudsman.name}. It is independent of us.
+          </p>
+          <ul>
+            <li>Phone: <a href={phoneHref(ombudsman.phone)}>{ombudsman.phone}</a></li>
+            <li>Website: <a href={ombudsman.url} rel="noopener">{ombudsman.website}</a></li>
+          </ul>
+        </li>
+      </ol>
+
+      <h2 id="worried-about-an-adult">If you’re worried about an adult</h2>
+      <p>
+        If you think an adult is being abused, neglected or harmed, or is at risk of it, please tell someone. You do not
+        need to be certain.
+      </p>
+
+      <div class="emergency">
+        <p>
+          <strong>If someone is in immediate danger, call <a href={phoneHref('999')}>999</a>.</strong>
+        </p>
+      </div>
+
+      <h3>Essex County Council Adult Social Care</h3>
+      <ul>
+        <li>Phone: <a href={phoneHref(essex.adultSocialCare)}>{essex.adultSocialCare}</a></li>
+        <li>Out of hours: <a href={phoneHref(essex.outOfHours)}>{essex.outOfHours}</a></li>
+        <li>Email: <a href={`mailto:${essex.email}`}>{essex.email}</a></li>
+      </ul>
+
+      <h3>Essex Police</h3>
+      <ul>
+        <li>Non-emergency: <a href={phoneHref('101')}>101</a></li>
+      </ul>
+
+      <p>You can also talk to us about any worry you have about someone we support.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .reassure {
+    padding: 0.875rem 1.125rem;
+    background: var(--white);
+    border-left: 5px solid var(--green-700);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--green-700);
+    font-weight: 700;
+  }
+
+  .stages {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1.5rem 0 2.5rem;
+    padding: 0;
+  }
+
+  .stage {
+    padding: 1.25rem 1.5rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+  }
+
+  .stage h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 0.75rem;
+  }
+
+  .stage__number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    border: 3px solid var(--turquoise);
+    color: var(--green-700);
+    font-size: 1rem;
+  }
+
+  .stage p:last-child,
+  .stage ul:last-child {
+    margin-bottom: 0;
+  }
+
+  .emergency {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    background: var(--mint-50);
+    border-left: 5px solid var(--gold);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  .emergency p {
+    margin: 0;
+    color: var(--text);
+  }
+</style>

@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
         </span>
         <span class="site-footer__name">{site.name}</span>
       </div>
-      <p>Community and social support for {site.audience} in {site.location} and nearby areas.</p>
+      <p>Support for {site.audience} in {site.areaSummary}. Based in {site.location}.</p>
     </div>
 
     <nav aria-labelledby="footer-explore">
@@ -60,11 +60,12 @@ const year = new Date().getFullYear();
     font-size: 1rem;
   }
 
-  .site-footer a {
+  /* :global – the phone/email links are rendered by SiteValue, so scoped styles don't reach them */
+  .site-footer :global(a) {
     color: var(--on-dark);
   }
 
-  .site-footer a:hover {
+  .site-footer :global(a:hover) {
     color: var(--white);
   }
 
@@ -136,13 +137,13 @@ const year = new Date().getFullYear();
     gap: 0.25rem;
   }
 
-  .site-footer__list a {
+  .site-footer__list :global(a) {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
   }
 
-  .site-footer__list li:not(:has(a)) {
+  .site-footer__list li:not(:has(:global(a))) {
     padding-block: 0.5rem;
   }
 

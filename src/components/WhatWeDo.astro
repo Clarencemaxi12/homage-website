@@ -1,24 +1,28 @@
 ---
 /**
- * "What we do and don't do" – two friendly lists, plus the in-development note.
- * The "do" list comes from services.ts so it always matches the services shown elsewhere.
+ * "What we do and don't do" – two friendly lists, the CQC statement and the
+ * in-development note. Both lists come from services.ts so they always match
+ * the Services page.
  */
 import Checklist from './Checklist.astro';
-import { services } from '../data/services';
+import { services, notProvided } from '../data/services';
+import { site } from '../data/site';
 
 const doItems = services
   .filter((s) => s.status === 'current')
   .map((s) => ({ text: s.title, href: `/services/#${s.id}` }));
 const programme = services.find((s) => s.status === 'in-development');
 
-const dontItems = [
-  { text: 'Personal care' },
-  { text: 'Domiciliary (home) care' },
-  { text: 'Nursing or clinical treatment' },
-];
+const dontItems = notProvided.map((text) => ({ text }));
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
 ---
 
-<section class="section what-we-do" aria-labelledby="what-we-do-heading">
+<section class:list={['section', 'what-we-do', className]} aria-labelledby="what-we-do-heading">
   <div class="container">
     <h2 id="what-we-do-heading">What we do and don’t do</h2>
     <p class="lede">We want you to know exactly what we can help with before you get in touch.</p>
@@ -32,7 +36,8 @@ const dontItems = [
       <div class="panel panel--dont">
         <h3>What we don’t do</h3>
         <Checklist items={dontItems} variant="dont" />
-        <p class="panel__note">If you need help with personal care, this would need to come from a different service.</p>
+        <p class="panel__cqc">{site.cqcStatement}</p>
+        <p class="panel__note">If you need help with personal care now, this would need to come from a different service.</p>
       </div>
     </div>
 
@@ -41,9 +46,10 @@ const dontItems = [
         <div class="dev-note in-development">
           <p class="badge">In development</p>
           <p>
-            <strong>{programme.title}:</strong> we are developing a programme combining practical learning, social
-            activities and preparation for work. The venue, timetable and start date are not confirmed yet.{' '}
-            <a href={`/services/#${programme.id}`}>Read more about the programme</a>
+            <strong>{programme.title}:</strong> we are developing a hub for young adults leaving college, with practical
+            workshop and enterprise skills, employability coaching and in-work job coaching. The venue, timetable and
+            start date are not confirmed yet.{' '}
+            <a href={`/services/#${programme.id}`}>Read more about the hub</a>
           </p>
         </div>
       )
@@ -78,6 +84,16 @@ const dontItems = [
 
   .panel h3 {
     margin-bottom: 1rem;
+  }
+
+  .panel__cqc {
+    margin: 1.25rem 0 0;
+    padding: 0.75rem 1rem;
+    background: var(--mint-50);
+    border-left: 5px solid var(--green-700);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--green-700);
+    font-weight: 700;
   }
 
   .panel__note {

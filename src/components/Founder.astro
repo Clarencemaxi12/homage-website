@@ -1,40 +1,82 @@
 ---
 /**
- * Meet our founder – Honorie Anang.
- * Homepage: with values chips and a "More about us" link (the defaults).
- * About page: <Founder showValues={false} showMoreLink={false} />
+ * Meet our founder – Honorie Anang. All wording comes from site.founder.
+ * Homepage: short version, with values chips and a "More about us" link (the defaults).
+ * About page: <Founder full showValues={false} showMoreLink={false} />
+ *   – adds her NHS career, qualifications and recent training.
+ * Never imply that HIS provides nursing.
  */
 import ImagePlaceholder from './ImagePlaceholder.astro';
-import TextWithPlaceholders from './TextWithPlaceholders.astro';
 import Values from './Values.astro';
 import { site } from '../data/site';
 
 interface Props {
+  /** Show the full background (About page). */
+  full?: boolean;
   showValues?: boolean;
   showMoreLink?: boolean;
   class?: string;
 }
 
-const { showValues = true, showMoreLink = true, class: className } = Astro.props;
+const { full = false, showValues = true, showMoreLink = true, class: className } = Astro.props;
 const { founder } = site;
 ---
 
-<section class:list={['section', 'founder', className]} aria-labelledby="founder-heading">
+<section class:list={['section', 'founder', { 'founder--full': full }, className]} aria-labelledby="founder-heading">
   <div class="container founder__inner">
     <ImagePlaceholder photo="founder" class="founder__photo" sizes="(min-width: 48em) 340px, 100vw" />
     <div class="founder__text">
       <p class="eyebrow">Meet our founder</p>
       <h2 id="founder-heading">{founder.name}, {founder.role}</h2>
-      <p>
-        <TextWithPlaceholders
-          text={`Honorie brings ${founder.yearsExperience} experience supporting adults and leading services, with a background as a ${founder.background} and service lead.`}
-        />
+      {
+        full ? (
+          <>
+            <p>
+              Honorie is a Registered General Nurse with a 23-year nursing career in the NHS. {founder.family}
+            </p>
+            <h3>Nursing career</h3>
+            <ul role="list" class="founder__career">
+              {founder.career.map((item) => (
+                <li>
+                  <span class="founder__years">{item.years}</span>
+                  <span>{item.role}</span>
+                </li>
+              ))}
+            </ul>
+            <p>{founder.privatePractice}</p>
+            <div class="founder__lists">
+              <div>
+                <h3>Qualifications</h3>
+                <ul class="founder__list">
+                  {founder.qualifications.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3>Recent training</h3>
+                <ul class="founder__list">
+                  {founder.recentTraining.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </>
+        ) : (
+          <>
+            <p>{founder.summary}</p>
+            <p>
+              She started {site.name} so that adults – and young adults leaving school or college – can get reliable
+              support to build confidence and independence, at their own pace.
+            </p>
+          </>
+        )
+      }
+      <p class="founder__scope">
+        Honorie’s nursing background shapes how we keep people safe. {site.name} does not provide nursing care or clinical
+        treatment.
       </p>
-      <p>
-        She started {site.name} to help adults build confidence and independence in a way that respects each person’s
-        choices.
-      </p>
-      <p class="founder__scope">We provide community and social support. We do not provide nursing or clinical treatment.</p>
       {showValues && <Values variant="chips" class="founder__values" />}
       {showMoreLink && <a href="/about/" class="arrow-link">More about us <span aria-hidden="true">→</span></a>}
     </div>
@@ -48,9 +90,55 @@ const { founder } = site;
     align-items: center;
   }
 
+  /* Long text on the About page: keep the photo at the top */
+  .founder--full .founder__inner {
+    align-items: start;
+  }
+
   .founder__inner > :global(.founder__photo) {
     height: 220px;
     border-radius: 16px 100px 16px 16px;
+  }
+
+  .founder__text h3 {
+    margin: 1.5rem 0 0.75rem;
+  }
+
+  .founder__career {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0 0 1rem;
+  }
+
+  .founder__career li {
+    display: flex;
+    flex-direction: column;
+    padding-left: 1rem;
+    border-left: 4px solid var(--turquoise);
+  }
+
+  .founder__years {
+    font-weight: 700;
+    color: var(--green-700);
+  }
+
+  .founder__lists {
+    display: grid;
+    gap: 0 2rem;
+  }
+
+  .founder__list {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+  }
+
+  .founder__list li {
+    margin-bottom: 0.25rem;
+  }
+
+  .founder__list li::marker {
+    color: var(--green-700);
   }
 
   .founder__scope {
@@ -64,6 +152,12 @@ const { founder } = site;
 
   .founder__scope:last-child {
     margin-bottom: 0;
+  }
+
+  @media (min-width: 40em) {
+    .founder__lists {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (min-width: 48em) {

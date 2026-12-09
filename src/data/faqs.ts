@@ -22,7 +22,8 @@ export const homepageFaqs: Faq[] = [
   {
     question: 'Do you provide personal care?',
     answer: [
-      'No. We provide community and social support, including one-to-one personal assistant (PA) support. We do not provide personal care, nursing or clinical treatment.',
+      'Not at present. We provide support with independent living, community life, health appointments and getting ready for work. We do not provide personal care, nursing care or clinical procedures.',
+      site.cqcStatement,
     ],
   },
   {
@@ -34,6 +35,6 @@ export const homepageFaqs: Faq[] = [
   },
   {
     question: 'How is support paid for?',
-    answer: [site.fundingInfo, 'We are happy to talk this through with you when you get in touch.'],
+    answer: [site.fundingInfo, site.fundingCharges, 'We are happy to talk this through with you when you get in touch.'],
   },
 ];

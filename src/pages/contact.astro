@@ -24,7 +24,7 @@ const socialLinks = site.social.filter((account) => !isPlaceholder(account.url) 
 
 <BaseLayout
   title="Contact us | Wickford, Essex"
-  description="Contact Homage Inclusive Services about community and social support for adults aged 18+ in Wickford, Basildon, Billericay and nearby areas of Essex."
+  description="Contact Homage Inclusive Services about support for adults aged 18+ in Wickford, Basildon, Billericay and South Essex. Call us Monday to Friday, 9am to 5pm."
 >
   <PageIntro title="Contact us" eyebrow="Get in touch">
     <p>We can talk about what support would work for you.</p>
@@ -47,7 +47,7 @@ const socialLinks = site.social.filter((account) => !isPlaceholder(account.url) 
   <section class="section contact" aria-label="Contact details and form">
     <div class="container contact__grid">
       <div class="contact__aside">
-        <ContactDetails heading="Contact details" confirmedOnly={!formEnabled} />
+        <ContactDetails heading="Contact details" confirmedOnly={!formEnabled} showMobile />
 
         {
           socialLinks.length > 0 && (
@@ -65,6 +65,16 @@ const socialLinks = site.social.filter((account) => !isPlaceholder(account.url) 
             </div>
           )
         }
+
+        <div class="info-card">
+          <h2 class="info-card__heading">Complaints and concerns</h2>
+          <p>
+            Find out how to give us a compliment, comment or complaint, and what to do if you’re worried about an adult.
+          </p>
+          <a href="/complaints-and-safeguarding/" class="arrow-link">
+            Complaints and safeguarding <span aria-hidden="true">→</span>
+          </a>
+        </div>
 
         <div class="info-card">
           <h2 class="info-card__heading">Business details</h2>

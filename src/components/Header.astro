@@ -147,7 +147,8 @@ const tel = phoneHref();
     gap: 0.5rem 1.5rem;
   }
 
-  .utility-bar a {
+  /* :global – the phone/email links are rendered by SiteValue, so scoped styles don't reach them */
+  .utility-bar :global(a) {
     color: var(--white);
   }
 
