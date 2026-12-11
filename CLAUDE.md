@@ -10,7 +10,7 @@ Claude Code reads this file at the start of every session. These rules apply to 
 - British English throughout (organise, colour, programme, enquiry).
 
 ## Maintainers and computers
-- The site is maintained by Clarence (Windows) and the assistant manager (macOS).
+- The site is maintained by Clarence (Windows) and the assistant manager, Jed (macOS).
 - `scripts/check.ps1` and `scripts/launch-check.ps1` are Windows-only (PowerShell + Edge). On macOS, do not run them: instead run `npm run build` and review pages at `localhost:4321`, and ask Clarence to run the launch check before launch.
 - The rule about not editing files with PowerShell Get-Content/Set-Content applies on Windows.
 - Both maintainers: run `git pull` before starting and push when finished. (Claude still runs `git push` only when explicitly asked – see above.)
