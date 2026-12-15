@@ -38,7 +38,7 @@ Claude Code reads this file at the start of every session. These rules apply to 
 - Unconfirmed details are placeholders in `src/data/site.ts`, written in square brackets, e.g. `[PHONE]`, `[EMAIL]`, `[COMPANY NUMBER]`, `[CONTACT HOURS]`, `[X working days]`.
 - Render placeholders visibly (yellow highlight `.placeholder`) so they are easy to spot in preview.
 - A placeholder must NEVER produce a broken link (no `tel:[PHONE]`). If a value is still a placeholder, render it as text, not a link.
-- Pre-launch (December 2026) – still to confirm: email, enquiry reply time, privacy notice details (ICO number, who has access, email provider, retention period, date), accessibility "last reviewed" date, founder photo. `scripts/launch-check.ps1` lists every one that remains.
+- Pre-launch (December 2026) – still to confirm: email, privacy notice details (ICO number, who has access, email provider, retention period, date), accessibility "last reviewed" date, founder photo. `scripts/launch-check.ps1` lists every one that remains.
 - Use the trading name "Homage Inclusive Services" in visible copy. The legal name, company number, place of registration and registered office come from `site.ts` and appear only in the legal details (see "Business details").
 
 ## Content and compliance rules (non-negotiable)

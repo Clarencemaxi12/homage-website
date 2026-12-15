@@ -12,7 +12,7 @@
  * LAUNCH CHECKLIST (before connecting the real domain / going live):
  *  1. Replace every [PLACEHOLDER] in this file and in src/pages/privacy.astro,
  *     and add the founder photo (src/data/photos.ts + src/assets/photos/CREDITS.md).
- *     Still to confirm (December 2026): email, reply time (responseTime),
+ *     Still to confirm (December 2026): email,
  *     privacy notice details, accessibility "last reviewed" date, founder photo.
  *     Confirmed from the Statement of Purpose (December 2026): phone, mobile,
  *     office hours, area, founder background, values, funding routes,
@@ -56,7 +56,7 @@ export const site = {
   email: '[EMAIL]',
   contactHours: 'Monday to Friday, 9am to 5pm',
   /** How quickly we reply to enquiries, e.g. '2 working days'. */
-  responseTime: '[X working days]',
+  responseTime: '2 working days',
 
   /**
    * Show the enquiry form (Netlify Forms) on the Enquiries page.
