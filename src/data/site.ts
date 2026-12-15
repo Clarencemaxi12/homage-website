@@ -66,7 +66,7 @@ export const site = {
   enquiryFormEnabled: true,
 
   /** Location – public location only. Never add a private address. */
-  location: 'Wickford, Essex',
+  location: 'South Essex',
   areasServed: ['Wickford', 'Basildon', 'Billericay'],
   areaSummary: 'Wickford, Basildon, Billericay and surrounding areas of South Essex',
 

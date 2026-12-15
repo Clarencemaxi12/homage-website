@@ -48,7 +48,7 @@ Claude Code reads this file at the start of every session. These rules apply to 
 - Do NOT advertise: personal care, domiciliary care, nursing care, clinical procedures or treatment, accommodation, services for under-18s.
 - Do NOT claim CQC registration or ratings.
 - Do NOT invent: testimonials, business partners, commissioner endorsements, prices, company registration details, statistics, awards.
-- Do NOT publish private addresses. Public location is "Wickford, Essex" only. The only exception is the registered office, which appears in the legal details only (see "Business details").
+- Do NOT publish private addresses. Public location is "South Essex" only. The only exception is the registered office, which appears in the legal details only (see "Business details").
 - The **post-college vocational training and supported employment hub** (formerly "daytime learning programme"), practical work activities (sorting, counting, labelling, packing, assembling) and employer/community partnerships are **in development**: always labelled as such. No venue, timetable or start date.
 - Preparation for work and the hub: never promise jobs, qualifications, placements or paid work.
 - Honorie Anang (Founder and Director): Registered General Nurse, 23-year NHS nursing career, qualifications and training as set out in `site.founder` (confirmed from the SOP). She is a parent of a young adult with additional needs – never name a diagnosis. Never imply HIS provides nursing. Name no other people on the site for now.
@@ -64,12 +64,12 @@ Claude Code reads this file at the start of every session. These rules apply to 
 - Legal name: Homage Inclusive Services Limited
 - Company number: 17426825, registered in England and Wales
 - Registered office: 44 Waverley Crescent, Wickford, SS11 7LW
-- Where legal details appear: the legal name, company number, place of registration and registered office are shown ONLY in the footer legal line and the Contact page "Business details" (labelled "Registered office"). The privacy policy uses the legal name and company number (no address). Everywhere else use "Homage Inclusive Services" and "Based in Wickford, Essex". Never put the registered office in headings, maps, structured data or contact cards.
+- Where legal details appear: the legal name, company number, place of registration and registered office are shown ONLY in the footer legal line and the Contact page "Business details" (labelled "Registered office"). The privacy policy uses the legal name and company number (no address). Everywhere else use "Homage Inclusive Services" and "Based in South Essex". Never put the registered office in headings, maps, structured data or contact cards.
 - Domain: homageinclusiveservices.co.uk
 - Phone (main – header, CTAs, footer): 07977 710009. Mobile (Contact page only): 07944 877011. Both are real `tel:` links.
 - Office hours: Monday to Friday, 9am to 5pm
 - Email: NOT confirmed – stays the `[EMAIL]` placeholder (highlighted text, never a `mailto:` link)
-- Based in Wickford, Essex; serving Wickford, Basildon, Billericay and surrounding areas of South Essex
+- Based in South Essex; serving Wickford, Basildon, Billericay and surrounding areas of South Essex
 - Supports adults 18+ with learning disabilities, autistic adults and adults with other support needs, with a focus on young adults moving from school or college into adult life
 - Values (SOP): Respect and dignity; Choice and control; Inclusion; Safety without unnecessary restriction; Openness and honesty
 - Complaints (SOP): tell us; formal complaint acknowledged within 2 working days, update within 10, full written response within 20; Director review within 20 working days; then the Local Government and Social Care Ombudsman. Raising a concern never affects support.
