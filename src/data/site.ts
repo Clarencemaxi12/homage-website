@@ -52,8 +52,12 @@ export const site = {
   phone: '07977 710009',
   /** Second number: shown on the Contact page only. */
   mobile: '07944 877011',
-  /** Not confirmed yet – stays a highlighted placeholder, never a mailto: link. */
-  email: '[EMAIL]',
+  /**
+   * No business email yet (Dec 2026): leave empty and the site shows no email
+   * anywhere; people use the enquiry form, phone or post instead. When an inbox
+   * exists, set it here and add it back to the pages that list contact details.
+   */
+  email: '',
   contactHours: 'Monday to Friday, 9am to 5pm',
   /** How quickly we reply to enquiries, e.g. '2 working days'. */
   responseTime: '2 working days',
@@ -172,7 +176,6 @@ export const site = {
   privacy: {
     icoNumber: '[ICO REGISTRATION NUMBER – to be confirmed]',
     whoHasAccess: '[WHO HAS ACCESS – e.g. named roles]',
-    emailProvider: '[EMAIL PROVIDER]',
     retentionPeriod: '[RETENTION PERIOD]',
     lastUpdated: '[DATE]',
   },

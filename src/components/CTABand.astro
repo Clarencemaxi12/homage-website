@@ -2,7 +2,7 @@
 /** Call-to-action band: invite people to get in touch. */
 import Button from './Button.astro';
 import SiteValue from './SiteValue.astro';
-import { site, phoneHref, emailHref } from '../data/site';
+import { site, phoneHref } from '../data/site';
 import { primaryCta } from '../data/navigation';
 
 interface Props {
@@ -18,8 +18,7 @@ const { heading = 'We can talk about what support would work for you.' } = Astro
       <div class="cta-band__text">
         <h2 id="cta-heading">{heading}</h2>
         <p>
-          Call <SiteValue value={site.phone} href={phoneHref()} />, email <SiteValue value={site.email} href={emailHref()} /> or
-          send us a short message.
+          Call <SiteValue value={site.phone} href={phoneHref()} /> or send us a short message.
         </p>
       </div>
       <Button href={primaryCta.href} size="large" class="cta-band__button">{primaryCta.label}</Button>

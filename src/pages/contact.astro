@@ -7,7 +7,7 @@
  *
  * The form is the same Netlify form ("enquiry") used on /enquiries/, starting
  * on "Something else". If site.enquiryFormEnabled is false, the page asks
- * people to call or email instead, showing only confirmed details.
+ * people to call instead, showing only confirmed details.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
@@ -30,7 +30,7 @@ const socialLinks = site.social.filter((account) => !isPlaceholder(account.url) 
     <p>We can talk about what support would work for you.</p>
     <p>
       You are welcome to contact us yourself, or someone can help you. {
-        formEnabled ? 'Call, email or send us a short message.' : 'Please call or email us.'
+        formEnabled ? 'Call us or send us a short message.' : 'Please call us.'
       }
     </p>
     {
