@@ -175,14 +175,14 @@ export const site = {
   /** Privacy notice details (/privacy/) – all to be confirmed. */
   privacy: {
     icoNumber: '[ICO REGISTRATION NUMBER – to be confirmed]',
-    whoHasAccess: '[WHO HAS ACCESS – e.g. named roles]',
-    retentionPeriod: '[RETENTION PERIOD]',
-    lastUpdated: '[DATE]',
+    whoHasAccess: 'our Director and our service manager',
+    retentionPeriod: '12 months, or 6 months for job enquiries',
+    lastUpdated: '15 December 2026',
   },
 
   /** Accessibility statement (/accessibility/). */
   accessibility: {
-    lastReviewed: '[DATE]',
+    lastReviewed: '15 December 2026',
   },
 } as const;
 
