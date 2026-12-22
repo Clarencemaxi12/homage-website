@@ -85,9 +85,11 @@ export const photos = {
     pages: 'About us – Who we support',
   },
   founder: {
-    file: '',
-    alt: '',
-    shows: 'professional photo of Honorie Anang (to be supplied)',
+    // Temporary photo supplied by Jed for Honorie (22 Dec 2026); to be replaced
+    // with a new smiling photo. Do not edit or retouch her face or expression.
+    file: 'founder.jpg',
+    alt: 'Portrait of Honorie Anang, founder of Homage Inclusive Services, wearing a green jacket over a red top.',
+    shows: 'professional photo of Honorie Anang',
     pages: 'Homepage – Meet our founder; About us – founder section',
   },
 } satisfies Record<string, PhotoSlot>;

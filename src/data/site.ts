@@ -175,7 +175,8 @@ export const site = {
   cqcStatement:
     'We plan to apply to the Care Quality Commission (CQC) to provide personal care at home. We do not provide personal care at present.',
 
-  photoDisclaimer: 'Photos are illustrative and do not show people who use our services.',
+  photoDisclaimer:
+    'Apart from the photo of our founder, photos are illustrative and do not show people who use our services.',
 
   /** Privacy notice details (/privacy/). */
   privacy: {
