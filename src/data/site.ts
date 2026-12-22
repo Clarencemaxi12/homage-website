@@ -13,7 +13,7 @@
  *  1. Replace every [PLACEHOLDER] in this file and in src/pages/privacy.astro,
  *     and add the founder photo (src/data/photos.ts + src/assets/photos/CREDITS.md).
  *     Still to confirm (December 2026): email,
- *     privacy notice details, accessibility "last reviewed" date, founder photo.
+ *     accessibility "last reviewed" date, founder photo.
  *     Confirmed from the Statement of Purpose (December 2026): phone, mobile,
  *     office hours, area, founder background, values, funding routes,
  *     complaints procedure.
@@ -172,12 +172,12 @@ export const site = {
 
   photoDisclaimer: 'Photos are illustrative and do not show people who use our services.',
 
-  /** Privacy notice details (/privacy/) – all to be confirmed. */
+  /** Privacy notice details (/privacy/). */
   privacy: {
-    icoNumber: '[ICO REGISTRATION NUMBER – to be confirmed]',
+    icoNumber: 'ZC321209',
     whoHasAccess: 'our Director and our service manager',
     retentionPeriod: '12 months, or 6 months for job enquiries',
-    lastUpdated: '15 December 2026',
+    lastUpdated: '22 December 2026',
   },
 
   /** Accessibility statement (/accessibility/). */

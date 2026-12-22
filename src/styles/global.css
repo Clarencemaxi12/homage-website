@@ -238,16 +238,6 @@ ol[role='list'] {
   margin-bottom: 0.375rem;
 }
 
-/* Visible note that a page is a draft or still being reviewed */
-.draft-note {
-  padding: 1rem 1.25rem;
-  background: var(--placeholder-bg);
-  color: var(--placeholder-text);
-  border-left: 5px solid var(--gold);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-weight: 600;
-}
-
 .page-meta {
   color: var(--text-muted);
   font-size: 1rem;
