@@ -49,6 +49,7 @@ const p = site.privacy;
         <li>Information Commissioner’s Office (ICO) registration number: <SiteValue value={p.icoNumber} /></li>
         <li>Postal address: <SiteValue value={site.registeredOffice} /></li>
         <li>Phone: <SiteValue value={site.phone} href={phoneHref()} /></li>
+        <li>Data protection contact: <a href={`mailto:${site.dataProtectionEmail}`}>{site.dataProtectionEmail}</a></li>
       </ul>
 
       <h2 id="what-we-collect">What information we collect</h2>
@@ -141,7 +142,9 @@ const p = site.privacy;
 
       <h3>How to make a request</h3>
       <p>
-        Call us on <SiteValue value={site.phone} href={phoneHref()} />, send us a message using our{' '}
+        Email our data protection contact at{' '}
+        <a href={`mailto:${site.dataProtectionEmail}`}>{site.dataProtectionEmail}</a>, call us
+        on <SiteValue value={site.phone} href={phoneHref()} />, send us a message using our{' '}
         <a href="/contact/">contact form</a>, or write to us at {site.legalName}, {site.registeredOffice}. You can also ask someone to contact us for you. We may need
         to check who you are before we act on a request. There is usually no charge, and we will reply within one month.
       </p>
@@ -149,6 +152,8 @@ const p = site.privacy;
       <h3>Making a complaint</h3>
       <p>
         If you are unhappy with how we have used your information, please tell us first so we can try to put it right.
+        You can email our data protection contact at{' '}
+        <a href={`mailto:${site.dataProtectionEmail}`}>{site.dataProtectionEmail}</a>.
         You also have the right to complain to the Information Commissioner’s Office (ICO), the UK’s data protection
         regulator: visit <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a> or call the ICO
         helpline on 0303 123 1113.

@@ -53,11 +53,16 @@ export const site = {
   /** Second number: shown on the Contact page only. */
   mobile: '07944 877011',
   /**
-   * No business email yet (Dec 2026): leave empty and the site shows no email
-   * anywhere; people use the enquiry form, phone or post instead. When an inbox
+   * No general business email yet (Dec 2026): leave empty and the site shows no
+   * general enquiries email; people use the enquiry form, phone or post instead. When an inbox
    * exists, set it here and add it back to the pages that list contact details.
    */
   email: '',
+  /**
+   * Data protection contact, as on the ICO registration (ZC321209).
+   * Confirmed working by Jed, 22 Dec 2026. Shown on the privacy policy only.
+   */
+  dataProtectionEmail: 'gerry@homageinclusiveservices.co.uk',
   contactHours: 'Monday to Friday, 9am to 5pm',
   /** How quickly we reply to enquiries, e.g. '2 working days'. */
   responseTime: '2 working days',
