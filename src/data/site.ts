@@ -12,8 +12,7 @@
  * LAUNCH CHECKLIST (before connecting the real domain / going live):
  *  1. Replace every [PLACEHOLDER] in this file and in src/pages/privacy.astro,
  *     and add the founder photo (src/data/photos.ts + src/assets/photos/CREDITS.md).
- *     Still to confirm (December 2026): email,
- *     accessibility "last reviewed" date, founder photo.
+ *     Confirmed 23 December 2026: email.
  *     Confirmed from the Statement of Purpose (December 2026): phone, mobile,
  *     office hours, area, founder background, values, funding routes,
  *     complaints procedure.
@@ -53,11 +52,11 @@ export const site = {
   /** Second number: shown on the Contact page only. */
   mobile: '07944 877011',
   /**
-   * No general business email yet (Dec 2026): leave empty and the site shows no
-   * general enquiries email; people use the enquiry form, phone or post instead. When an inbox
-   * exists, set it here and add it back to the pages that list contact details.
+   * General business email (confirmed by Clarence, 23 Dec 2026). Shown in the
+   * header, footer, contact lists and calls to action. Enquiry form
+   * notifications from Netlify go to the same inbox.
    */
-  email: '',
+  email: 'info@homageinclusiveservices.co.uk',
   /**
    * Data protection contact, as on the ICO registration (ZC321209).
    * Confirmed working by Jed, 22 Dec 2026. Shown on the privacy policy only.

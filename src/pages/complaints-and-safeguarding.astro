@@ -4,13 +4,13 @@
  * Timescales and contacts come from the Statement of Purpose (December 2026).
  * Linked from the footer ("Information") and the Contact page.
  *
- * Our own phone and address come from site.ts. The external organisations' numbers
+ * Our own phone, email and address come from site.ts. The external organisations' numbers
  * live here; check them at least once a year, as they can change.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import SiteValue from '../components/SiteValue.astro';
-import { site, phoneHref } from '../data/site';
+import { site, phoneHref, emailHref } from '../data/site';
 
 const ombudsman = {
   name: 'Local Government and Social Care Ombudsman',
@@ -56,6 +56,7 @@ const essex = {
           </p>
           <ul>
             <li>Phone: <SiteValue value={site.phone} href={phoneHref()} /> ({site.contactHours})</li>
+            <li>Email: <SiteValue value={site.email} href={emailHref()} /></li>
             <li>Post: {site.legalName}, {site.registeredOffice}</li>
             <li><a href="/contact/" class="standalone-link">Send us a message using our contact form</a></li>
           </ul>

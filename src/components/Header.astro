@@ -7,7 +7,7 @@
  * screens behind a "Menu" button that uses aria-expanded / aria-controls.
  * Escape closes the menu and returns focus to the button.
  */
-import { site, phoneHref } from '../data/site';
+import { site, phoneHref, emailHref } from '../data/site';
 import { mainNav, primaryCta } from '../data/navigation';
 import SiteValue from './SiteValue.astro';
 
@@ -25,6 +25,7 @@ const tel = phoneHref();
     <p class="utility-bar__area">Supporting {site.audience} in {site.areaSummary}</p>
     <ul role="list" class="utility-bar__contact">
       <li>Call <SiteValue value={site.phone} href={tel} /></li>
+      <li>Email <SiteValue value={site.email} href={emailHref()} /></li>
     </ul>
   </div>
 </div>

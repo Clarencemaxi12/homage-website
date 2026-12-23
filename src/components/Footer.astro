@@ -1,5 +1,5 @@
 ---
-import { site, phoneHref } from '../data/site';
+import { site, phoneHref, emailHref } from '../data/site';
 import { footerExplore, footerInformation } from '../data/navigation';
 import SiteValue from './SiteValue.astro';
 
@@ -30,6 +30,7 @@ const year = new Date().getFullYear();
       <ul role="list" class="site-footer__list">
         <li>{site.location}</li>
         <li><SiteValue value={site.phone} href={phoneHref()} linkLabel="Phone:" /></li>
+        <li><SiteValue value={site.email} href={emailHref()} linkLabel="Email:" /></li>
         <li><SiteValue value={site.contactHours} /></li>
         {site.social.map((s) => <li><a href={s.url}>{s.label}</a></li>)}
       </ul>

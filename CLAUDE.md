@@ -38,7 +38,7 @@ Claude Code reads this file at the start of every session. These rules apply to 
 - Unconfirmed details are placeholders in `src/data/site.ts`, written in square brackets, e.g. `[PHONE]`, `[EMAIL]`, `[COMPANY NUMBER]`, `[CONTACT HOURS]`, `[X working days]`.
 - Render placeholders visibly (yellow highlight `.placeholder`) so they are easy to spot in preview.
 - A placeholder must NEVER produce a broken link (no `tel:[PHONE]`). If a value is still a placeholder, render it as text, not a link.
-- Pre-launch (December 2026) – still to confirm: email, privacy notice details (ICO number, who has access, email provider, retention period, date), accessibility "last reviewed" date, founder photo. `scripts/launch-check.ps1` lists every one that remains.
+- As of 23 December 2026 no placeholders are left on the site. If one is ever added, `scripts/launch-check.ps1` lists it.
 - Use the trading name "Homage Inclusive Services" in visible copy. The legal name, company number, place of registration and registered office come from `site.ts` and appear only in the legal details (see "Business details").
 
 ## Content and compliance rules (non-negotiable)
@@ -68,7 +68,7 @@ Claude Code reads this file at the start of every session. These rules apply to 
 - Domain: homageinclusiveservices.co.uk
 - Phone (main – header, CTAs, footer): 07977 710009. Mobile (Contact page only): 07944 877011. Both are real `tel:` links.
 - Office hours: Monday to Friday, 9am to 5pm
-- Email: NOT confirmed – stays the `[EMAIL]` placeholder (highlighted text, never a `mailto:` link)
+- Email (general): info@homageinclusiveservices.co.uk – confirmed 23 December 2026, a real `mailto:` link. Data protection contact (privacy page only): gerry@homageinclusiveservices.co.uk
 - Based in South Essex; serving Wickford, Basildon, Billericay and surrounding areas of South Essex
 - Supports adults 18+ with learning disabilities, autistic adults and adults with other support needs, with a focus on young adults moving from school or college into adult life
 - Values (SOP): Respect and dignity; Choice and control; Inclusion; Safety without unnecessary restriction; Openness and honesty

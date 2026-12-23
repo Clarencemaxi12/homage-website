@@ -17,7 +17,7 @@ const formEnabled = site.enquiryFormEnabled;
     <p>We can talk about what support would work for you.</p>
     <p>
       Whether you are looking for support for yourself, for someone you care for, or you are a professional, school or
-      college, you are welcome to get in touch. {formEnabled ? 'Call us or send us a short message.' : 'Please call us.'}
+      college, you are welcome to get in touch. {formEnabled ? 'Call, email or send us a short message.' : 'Please call or email us.'}
     </p>
     {
       formEnabled && (
@@ -86,7 +86,7 @@ const formEnabled = site.enquiryFormEnabled;
           </div>
         ) : (
           <div class="enquiry__form">
-            <h2 id="enquiry-heading">Please call us</h2>
+            <h2 id="enquiry-heading">Please call or email us</h2>
             <p>Our online form is not available at the moment. You can contact us using the details below.</p>
             <ContactDetails heading="Contact details" confirmedOnly />
           </div>
